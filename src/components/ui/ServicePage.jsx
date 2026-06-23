@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Star, MapPin, Phone, ChevronRight, ShoppingBag, Check, Loader2 } from 'lucide-react';
+import { Star, MapPin, Phone, ChevronRight, ChevronLeft, ShoppingBag, Check, Loader2 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+
+const ITEMS_PER_PAGE = 9;
 
 export default function ServicePage({ title, subtitle, emoji, items: staticItems, categories: staticCategories, apiEndpoint, priceLabel = 'Starting at', priceUnit = '' }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [sort, setSort] = useState('popular');
+  const [currentPage, setCurrentPage] = useState(1);
   const { addItem } = useCart();
   const [addedId, setAddedId] = useState(null);
 
@@ -50,11 +53,41 @@ export default function ServicePage({ title, subtitle, emoji, items: staticItems
     fetchData();
   }, [apiEndpoint]);
 
+  // Reset to page 1 when category or sort changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory, sort]);
+
   let filtered = activeCategory === 'All' ? items : items.filter(i => i.category === activeCategory);
   if (sort === 'price-low') filtered = [...filtered].sort((a, b) => a.price - b.price);
   else if (sort === 'price-high') filtered = [...filtered].sort((a, b) => b.price - a.price);
   else if (sort === 'rating') filtered = [...filtered].sort((a, b) => b.rating - a.rating);
   else filtered = [...filtered].sort((a, b) => b.reviews - a.reviews);
+
+  // Pagination calculations
+  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedItems = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  const goToPage = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Generate page numbers to display
+  const getPageNumbers = () => {
+    const pages = [];
+    const maxVisible = 5;
+    let start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+    let end = Math.min(totalPages, start + maxVisible - 1);
+    if (end - start < maxVisible - 1) {
+      start = Math.max(1, end - maxVisible + 1);
+    }
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+    return pages;
+  };
 
   const handleBook = (item) => {
     addItem({
@@ -118,7 +151,10 @@ export default function ServicePage({ title, subtitle, emoji, items: staticItems
 
             {/* Sort + count */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-              <span style={{ color: 'var(--text-muted)' }}>{filtered.length} services found</span>
+              <span style={{ color: 'var(--text-muted)' }}>
+                {filtered.length} services found
+                {totalPages > 1 && <span style={{ marginLeft: '8px', fontSize: '0.85rem' }}>(Page {currentPage} of {totalPages})</span>}
+              </span>
               <select
                 value={sort} onChange={e => setSort(e.target.value)}
                 style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', fontSize: '0.85rem' }}
@@ -132,7 +168,7 @@ export default function ServicePage({ title, subtitle, emoji, items: staticItems
 
             {/* Service cards grid */}
             <div className="grid-3" style={{ gap: '24px' }}>
-              {filtered.map(item => {
+              {paginatedItems.map(item => {
                 const itemId = getItemId(item);
                 return (
                   <div key={itemId} className="card" style={{ overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }}
@@ -210,6 +246,91 @@ export default function ServicePage({ title, subtitle, emoji, items: staticItems
                 );
               })}
             </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div style={{
+                display: 'flex', justifyContent: 'center', alignItems: 'center',
+                gap: '8px', marginTop: '48px', flexWrap: 'wrap',
+              }}>
+                {/* Previous button */}
+                <button
+                  onClick={() => goToPage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: '4px',
+                    padding: '10px 16px', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 600,
+                    border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
+                    cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
+                    opacity: currentPage === 1 ? 0.4 : 1,
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  <ChevronLeft size={16} /> Prev
+                </button>
+
+                {/* First page + ellipsis */}
+                {getPageNumbers()[0] > 1 && (
+                  <>
+                    <button onClick={() => goToPage(1)} style={{
+                      width: '40px', height: '40px', borderRadius: '10px', fontSize: '0.9rem', fontWeight: 600,
+                      border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
+                      cursor: 'pointer', transition: 'all 0.2s ease',
+                    }}>1</button>
+                    {getPageNumbers()[0] > 2 && (
+                      <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', padding: '0 4px' }}>...</span>
+                    )}
+                  </>
+                )}
+
+                {/* Page numbers */}
+                {getPageNumbers().map(page => (
+                  <button
+                    key={page}
+                    onClick={() => goToPage(page)}
+                    style={{
+                      width: '40px', height: '40px', borderRadius: '10px', fontSize: '0.9rem', fontWeight: 700,
+                      border: currentPage === page ? '2px solid var(--primary)' : '1px solid var(--border)',
+                      background: currentPage === page ? 'var(--primary)' : 'var(--surface)',
+                      color: currentPage === page ? 'white' : 'var(--text)',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease',
+                      boxShadow: currentPage === page ? '0 4px 12px rgba(139,26,43,0.3)' : 'none',
+                    }}
+                  >{page}</button>
+                ))}
+
+                {/* Last page + ellipsis */}
+                {getPageNumbers()[getPageNumbers().length - 1] < totalPages && (
+                  <>
+                    {getPageNumbers()[getPageNumbers().length - 1] < totalPages - 1 && (
+                      <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', padding: '0 4px' }}>...</span>
+                    )}
+                    <button onClick={() => goToPage(totalPages)} style={{
+                      width: '40px', height: '40px', borderRadius: '10px', fontSize: '0.9rem', fontWeight: 600,
+                      border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
+                      cursor: 'pointer', transition: 'all 0.2s ease',
+                    }}>{totalPages}</button>
+                  </>
+                )}
+
+                {/* Next button */}
+                <button
+                  onClick={() => goToPage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: '4px',
+                    padding: '10px 16px', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 600,
+                    border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
+                    cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
+                    opacity: currentPage === totalPages ? 0.4 : 1,
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  Next <ChevronRight size={16} />
+                </button>
+              </div>
+            )}
           </>
         )}
       </div>

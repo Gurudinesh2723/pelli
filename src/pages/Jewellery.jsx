@@ -35,9 +35,12 @@ function generateGoldHistory(basePrice = 9600) {
 
 const goldHistory = generateGoldHistory();
 
+const ITEMS_PER_PAGE = 12;
+
 export default function Jewellery() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeType, setActiveType] = useState('All');
+  const [currentPage, setCurrentPage] = useState(1);
   const [chartView, setChartView] = useState('week'); // 'week' or 'month'
   const [selectedIdx, setSelectedIdx] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
@@ -91,9 +94,31 @@ export default function Jewellery() {
   const change = todayData.price - yesterdayData.price;
   const changePct = ((change / yesterdayData.price) * 100).toFixed(2);
 
+  // Reset page when filters change
+  useEffect(() => { setCurrentPage(1); }, [activeCategory, activeType]);
+
   let filtered = jewelleryProducts;
   if (activeCategory !== 'All') filtered = filtered.filter(p => p.category === activeCategory);
   if (activeType !== 'All') filtered = filtered.filter(p => p.type === activeType);
+
+  // Pagination
+  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+  const paginatedItems = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+
+  const goToPage = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const getPageNumbers = () => {
+    const pages = [];
+    const maxVisible = 5;
+    let start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+    let end = Math.min(totalPages, start + maxVisible - 1);
+    if (end - start < maxVisible - 1) start = Math.max(1, end - maxVisible + 1);
+    for (let i = start; i <= end; i++) pages.push(i);
+    return pages;
+  };
 
   const chartData = useMemo(() => {
     if (chartView === 'week') return goldHistory.slice(-7);
@@ -274,19 +299,41 @@ export default function Jewellery() {
           ))}
         </div>
 
-        {/* Category Tabs */}
-        <div className="tabs" style={{ marginBottom: '24px' }}>
-          {jewelleryCategories.map(cat => (
-            <button key={cat} className={`tab ${activeCategory === cat ? 'active' : ''}`} onClick={() => setActiveCategory(cat)}>
-              {cat}
-            </button>
-          ))}
+        {/* Filters row: Category dropdown + Sort */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <label style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Category:</label>
+            <select
+              value={activeCategory}
+              onChange={e => setActiveCategory(e.target.value)}
+              style={{
+                padding: '8px 16px', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 600,
+                border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
+                fontFamily: 'var(--font-body)', cursor: 'pointer', minWidth: '180px',
+                borderColor: activeCategory !== 'All' ? 'var(--primary)' : 'var(--border)',
+              }}
+            >
+              {jewelleryCategories.map(cat => (
+                <option key={cat} value={cat}>{cat === 'All' ? 'All Categories' : cat}</option>
+              ))}
+            </select>
+            {activeCategory !== 'All' && (
+              <button onClick={() => setActiveCategory('All')} style={{
+                padding: '5px 12px', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600,
+                border: '1px solid var(--primary)', background: 'transparent', color: 'var(--primary)',
+                cursor: 'pointer', transition: 'all 0.2s ease',
+              }}>✕ Clear</button>
+            )}
+          </div>
         </div>
+        <p style={{ color: 'var(--text-muted)', marginBottom: '20px', fontSize: '0.9rem' }}>
+          {filtered.length} items found
+          {totalPages > 1 && <span style={{ fontSize: '0.85rem', marginLeft: '8px' }}>(Page {currentPage} of {totalPages})</span>}
+        </p>
 
-        <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>{filtered.length} items found</p>
 
         <div className="grid-3">
-          {filtered.map(item => (
+          {paginatedItems.map(item => (
             <div key={item.id} className="card product-card animate-in">
               <div className="product-img-wrap">
                 <div className="product-img" style={{
@@ -326,6 +373,41 @@ export default function Jewellery() {
             </div>
           ))}
         </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', marginTop: '48px', flexWrap: 'wrap' }}>
+            <button onClick={() => goToPage(currentPage - 1)} disabled={currentPage === 1}
+              style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '10px 16px', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 600, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', opacity: currentPage === 1 ? 0.4 : 1 }}>
+              <ChevronLeft size={16} /> Prev
+            </button>
+            {getPageNumbers()[0] > 1 && (
+              <>
+                <button onClick={() => goToPage(1)} style={{ width: '40px', height: '40px', borderRadius: '10px', fontSize: '0.9rem', fontWeight: 600, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', cursor: 'pointer' }}>1</button>
+                {getPageNumbers()[0] > 2 && <span style={{ color: 'var(--text-muted)', padding: '0 4px' }}>...</span>}
+              </>
+            )}
+            {getPageNumbers().map(page => (
+              <button key={page} onClick={() => goToPage(page)} style={{
+                width: '40px', height: '40px', borderRadius: '10px', fontSize: '0.9rem', fontWeight: 700,
+                border: currentPage === page ? '2px solid var(--primary)' : '1px solid var(--border)',
+                background: currentPage === page ? 'var(--primary)' : 'var(--surface)',
+                color: currentPage === page ? 'white' : 'var(--text)',
+                cursor: 'pointer', boxShadow: currentPage === page ? '0 4px 12px rgba(139,26,43,0.3)' : 'none',
+              }}>{page}</button>
+            ))}
+            {getPageNumbers()[getPageNumbers().length - 1] < totalPages && (
+              <>
+                {getPageNumbers()[getPageNumbers().length - 1] < totalPages - 1 && <span style={{ color: 'var(--text-muted)', padding: '0 4px' }}>...</span>}
+                <button onClick={() => goToPage(totalPages)} style={{ width: '40px', height: '40px', borderRadius: '10px', fontSize: '0.9rem', fontWeight: 600, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', cursor: 'pointer' }}>{totalPages}</button>
+              </>
+            )}
+            <button onClick={() => goToPage(currentPage + 1)} disabled={currentPage === totalPages}
+              style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '10px 16px', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 600, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', cursor: currentPage === totalPages ? 'not-allowed' : 'pointer', opacity: currentPage === totalPages ? 0.4 : 1 }}>
+              Next <ChevronRight size={16} />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
