@@ -244,12 +244,7 @@ export default function Vehicles() {
           </div>
         )}
 
-        {/* User-friendly error */}
-        {error && (
-          <div style={{ textAlign: 'center', padding: '16px', background: 'var(--bg-alt)', borderRadius: '8px', marginBottom: '24px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-            ✨ Showing our curated vehicles.
-          </div>
-        )}
+
 
         {/* Count + page */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>

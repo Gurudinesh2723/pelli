@@ -301,12 +301,7 @@ export default function PreMarriage() {
           </div>
         )}
 
-        {/* ── Error message ── */}
-        {error && (
-          <div style={{ textAlign: 'center', padding: '16px', background: 'var(--bg-alt)', borderRadius: '8px', marginBottom: '24px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-            ✨ Showing our curated packages.
-          </div>
-        )}
+
 
         {/* ── Count + active pills ── */}
         <div id="packages-grid" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>

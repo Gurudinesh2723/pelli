@@ -176,7 +176,6 @@ export default function Catering() {
           </div>
         )}
 
-        {error && <div style={{ textAlign: 'center', padding: '16px', background: 'var(--bg-alt)', borderRadius: '8px', marginBottom: '24px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>✨ Showing our curated caterers. Connect to see the latest listings!</div>}
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
           <span style={{ color: 'var(--text-muted)' }}>{filtered.length} caterers found{totalPages > 1 && <span style={{ marginLeft: '8px', fontSize: '0.85rem' }}>(Page {currentPage} of {totalPages})</span>}</span>

@@ -262,12 +262,8 @@ export default function Accommodation() {
           </div>
         )}
 
-        {/* Error Banner (API fallback info) */}
-        {items === staticItems && (
-          <div style={{ padding: '10px 16px', borderRadius: '10px', background: 'linear-gradient(135deg, rgba(212,168,83,0.1), rgba(139,26,43,0.05))', border: '1px solid rgba(212,168,83,0.3)', marginBottom: '16px', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-            ✨ Showing our curated properties. Connect for latest availability!
-          </div>
-        )}
+
+
 
         {/* Count + Active Filters */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '8px' }}>
