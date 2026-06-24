@@ -17,15 +17,78 @@ function mImg(category, index) {
 
 
 const brands = {
-  Sherwani: ['Manyavar', 'Tasva', 'Manyavar', 'Tasva', 'Sabyasachi', 'Manish Malhotra', 'Manyavar', 'Tasva', 'Raymond', 'Peter England'],
-  'Indo-Western': ['Raymond', 'Tasva', 'Manish Malhotra', 'Van Heusen', 'Raymond', 'Tasva', 'Louis Philippe', 'Peter England', 'Van Heusen', 'Manyavar'],
-  Suits: ['Louis Philippe', 'Peter England', 'Raymond', 'Van Heusen', 'Louis Philippe', 'Peter England', 'Raymond', 'Blackberrys', 'Arrow', 'Park Avenue'],
-  Kurta: ['FabIndia', 'Manyavar', 'Tasva', 'FabIndia', 'Manyavar', 'Biba Men', 'Tasva', 'FabIndia', 'Manyavar', 'W for Men'],
-  Dhoti: ['Mohanlal Sons', 'FabIndia', 'Manyavar', 'Ramraj Cotton', 'Mohanlal Sons', 'FabIndia', 'Manyavar', 'Ramraj Cotton', 'Pothys', 'Chennai Silks'],
-  Footwear: ['Tasva', 'Louis Philippe', 'Van Heusen', 'Woodland', 'Bata', 'Hush Puppies', 'Metro', 'Red Tape', 'Clarks', 'Lee Cooper'],
-  Accessories: ['Manyavar', 'Tanishq', 'Titan', 'Tasva', 'Raymond', 'Louis Philippe', 'Tanishq', 'Manyavar', 'Swarovski', 'Fossil'],
-  Styling: ['The Man Company', 'Bombay Shaving Co', 'Beardo', 'Ustraa', 'The Man Company', 'Park Avenue', 'Denver', 'Wild Stone', 'Fogg', 'Nivea Men'],
+  Sherwani: [
+    'Manyavar', 'Tasva', 'Twamev', 'Sabyasachi', 'Manish Malhotra', 'Tarun Tahiliani', 'Kunal Rawal', 'Raghavendra Rathore',
+    'Shantnu & Nikhil', 'Rohit Bal', 'Anita Dongre Men', 'JJ Valaya', 'Varun Bahl', 'Falguni Shane Peacock',
+    'Abu Jani Sandeep Khosla', 'Ashish N Soni', 'Gaurav Gupta', 'Torani', 'Tisa Studio', 'SVA Couture',
+    'Siddartha Tytler', 'Amaare', 'Arjan Dugal', 'Philocaly', 'Samyakk', 'Kalki Men', 'Kisah',
+    'House of Pataudi', 'Sojanya', 'Vastramay', 'DEYANN', 'SG LEMAN', 'Hangup', 'Rajwadi', 'Fabindia',
+    'True Blue', 'Taavi', 'Jompers', 'Indo Era Men', 'Readiprint Fashions', 'Panchhi', 'Dulha Ghar',
+    'Chhabra 555', 'Frontier Raas', 'Aza Men', "Pernia's Men", 'Diwas by Manyavar', 'Ethnix by Raymond',
+    'Rar Studio', 'Divyam Mehta',
+  ],
+  'Indo-Western': [
+    'Tasva', 'Manyavar', 'Twamev', 'Kunal Rawal', 'Shantnu & Nikhil', 'Sabyasachi', 'Tarun Tahiliani',
+    'Manish Malhotra', 'Rohit Bal', 'Varun Bahl', 'JJ Valaya', 'Torani', 'Amaare', 'Arjan Dugal',
+    'Philocaly', 'Siddartha Tytler', 'Tisa Studio', 'SVA Couture', 'Raghavendra Rathore', 'House of Pataudi',
+    'Kisah', 'Kalki Men', 'Samyakk', 'Sojanya', 'Vastramay', 'DEYANN', 'SG LEMAN', 'Hangup', 'Rajwadi',
+    'Fabindia', 'True Blue', 'Taavi', 'Jompers', 'Indo Era Men', 'Chatenya Mittal', 'Qbik Men',
+    'Dhruv Vaish', 'Divyam Mehta', 'Aditya Sachdeva', 'Jatin Malik', 'Mahima Mahajan Men', 'Nero',
+    'Vivek Karunakaran', 'Pranay Baidya', 'Amit Aggarwal Men', 'Rohit Gandhi Rahul Khanna',
+    'Falguni Shane Peacock', 'Anita Dongre Men', 'Abu Jani Sandeep Khosla', 'Ethnix by Raymond',
+  ],
+  Suits: [
+    'Raymond', 'Louis Philippe', 'Van Heusen', 'Allen Solly', 'Peter England', 'Blackberrys', 'Arrow',
+    'Park Avenue', 'Zodiac', 'Rare Rabbit', 'Andamen', 'Marks & Spencer', 'Hugo Boss', 'Calvin Klein',
+    'Tommy Hilfiger', 'Armani Exchange', 'Emporio Armani', 'Brooks Brothers', 'Ralph Lauren', 'Ted Baker',
+    'Hackett London', 'Moss Bros', 'Burton Menswear', 'Kenneth Cole', 'Perry Ellis', 'Michael Kors', 'DKNY',
+    'Nautica', 'Express', 'Mango Man', 'Massimo Dutti', 'Zara', 'H&M', 'Uniqlo', 'Celio',
+    'Selected Homme', 'Jack & Jones', 'Only & Sons', 'Monte Carlo', 'Cantabil', 'Duke', 'Indian Terrain',
+    'ColorPlus', 'U.S. Polo Assn.', 'Flying Machine', 'Louis Stitch', 'Snitch', 'The Bear House',
+    'Beyours', 'Dennis Lingo',
+  ],
+  Kurta: [
+    'Manyavar', 'Tasva', 'House of Pataudi', 'Fabindia', 'Sojanya', 'Vastramay', 'DEYANN', 'SG LEMAN',
+    'Hangup', 'Rajwadi', 'Jompers', 'Taavi', 'True Blue', 'Indo Era Men', 'Libas Men', 'Aurelia Men',
+    'W for Men', 'Melange Men', 'Readiprint Fashions', 'Panchhi', 'Ethnix by Raymond', 'Kisah', 'Kalki Men',
+    'Samyakk', 'Chhabra 555', 'Twamev', 'Diwas by Manyavar', 'FabIndia Heritage', 'Anouk Men', 'See Designs',
+    'Yufta Men', 'The Ethnic Co', "Rianta's", 'Rangrez', 'Miraan', 'Mohenjo', 'Torani', 'Anita Dongre Men',
+    'Sabyasachi', 'Manish Malhotra', 'Tarun Tahiliani', 'Kunal Rawal', 'Rohit Bal', 'Varun Bahl', 'JJ Valaya',
+    'Amaare', 'Arjan Dugal', 'Philocaly', 'Tisa Studio', 'SVA Couture',
+  ],
+  Dhoti: [
+    'Mohanlal Sons', 'FabIndia', 'Manyavar', 'Ramraj Cotton', 'Pothys', 'Chennai Silks', 'Nalli Silks',
+    'Kanchipuram House', 'Sojanya', 'Vastramay', 'Samyakk', 'Readiprint Fashions', 'Ethnix by Raymond',
+    'Tasva', 'House of Pataudi', 'Rajwadi', 'Jompers', 'Indo Era Men', 'DEYANN', 'SG LEMAN',
+    'True Blue', 'Taavi', 'Kalki Men', 'Kisah', 'Hangup',
+  ],
+  Footwear: [
+    'Metro', 'Mochi', 'Bata', 'Clarks', 'Hush Puppies', 'Red Chief', 'Woodland', 'Ruosh',
+    'Alberto Torresi', 'Louis Stitch', 'Fizzy Goblet Men', 'Needledust Men', 'Carlton London', 'Da Milano',
+    'Hidesign', 'Red Tape', 'Lee Cooper', 'Skechers', 'Nike', 'Adidas', 'Puma', 'Reebok', 'Converse',
+    'New Balance', 'Aldo', 'Steve Madden', 'Cole Haan', 'Johnston & Murphy', 'Florsheim', 'Allen Edmonds',
+    "Church's", 'Loake', 'Barker', 'Crockett & Jones', 'Magnanni', 'Santoni', 'Ferragamo', 'Gucci',
+    'Prada', 'Louis Vuitton', 'Christian Louboutin', 'Jimmy Choo', "Tod's", 'Geox', 'Ecco', 'Rockport',
+    'Birkenstock', "Khadim's", 'Paragon', 'Walkaroo',
+  ],
+  Accessories: [
+    'Titan', 'Fossil', 'Casio', 'Seiko', 'Citizen', 'Timex', 'Tissot', 'Daniel Wellington',
+    'Emporio Armani', 'Police', 'The Bro Code', 'Cosa Nostraa', 'Ferosh', 'Turban King', 'The Tie Hub',
+    'Louis Philippe Accessories', 'Van Heusen Accessories', 'Raymond Accessories', 'Zodiac Accessories',
+    'Tommy Hilfiger Accessories', 'Calvin Klein Accessories', 'Hugo Boss Accessories', 'Mont Blanc',
+    'Swarovski Men', 'Cartier', 'Rolex', 'Omega', 'Longines', 'Rado', 'Michael Kors Men', 'Guess',
+    'Ted Baker', 'Kenneth Cole', 'Da Milano', 'Hidesign', 'Bellroy', 'WildHorn', 'Urban Forest',
+    'Titan Wallets', 'Fastrack', 'Police Eyewear', 'Ray-Ban', 'Oakley', 'Vogue Eyewear', 'Carrera',
+    'Persol', 'Maui Jim', 'Bvlgari', 'Gucci Accessories', 'Prada Accessories',
+  ],
+  Styling: [
+    'The Man Company', 'Bombay Shaving Co', 'Beardo', 'Ustraa', 'Park Avenue', 'Denver', 'Wild Stone',
+    'Fogg', 'Nivea Men', 'Garnier Men', 'Set Wet', 'Gatsby', 'Old Spice', 'Axe', 'Dove Men+Care',
+    'L\'Oreal Men', 'Clinique For Men', 'Kiehl\'s', 'Jack Black', 'Brickell', 'Bulldog', 'Every Man Jack',
+    'Manscaped', 'Dollar Shave Club', 'Harry\'s',
+  ],
 };
+
 
 const colors = ['Maroon', 'Ivory', 'Peach', 'Blue', 'Off-White', 'Wine', 'Champagne', 'Emerald', 'Black', 'Rose Gold', 'Navy', 'Grey', 'Teal', 'Olive', 'Burgundy', 'Rust', 'Beige', 'Dusty Pink', 'Coral', 'Sage', 'Lavender', 'Charcoal', 'Cream', 'Gold', 'Copper', 'Silver', 'Plum', 'Turquoise', 'Mustard', 'Chocolate', 'Moss', 'Sand', 'Ash', 'Blush', 'Crimson', 'Slate', 'Forest', 'Honey', 'Amber', 'Pearl', 'Pewter', 'Nude', 'Burnt Orange', 'Steel', 'Indigo', 'Taupe', 'Cognac', 'Midnight', 'Onyx', 'Titanium'];
 

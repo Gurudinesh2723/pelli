@@ -14,13 +14,69 @@ function wImg(category, index) {
 }
 
 const brands = {
-  Lehenga: ['Sabyasachi', 'Manish Malhotra', 'Anita Dongre', 'Kalki Fashion', 'Tarun Tahiliani', 'Ritu Kumar', 'Sabyasachi', 'Manish Malhotra', 'Anita Dongre', 'Kalki Fashion'],
-  Saree: ['Nalli Silks', 'Kalki Fashion', 'Meena Bazaar', 'FabIndia', 'Nalli Silks', 'Pothys', 'Chennai Silks', 'Kanchipuram House', 'Nalli Silks', 'FabIndia'],
-  Gown: ['Manish Malhotra', 'Kalki Fashion', 'Anita Dongre', 'Tarun Tahiliani', 'Ritu Kumar', 'Gaurav Gupta', 'Manish Malhotra', 'Kalki Fashion', 'Anita Dongre', 'Shantanu & Nikhil'],
-  Anarkali: ['Biba', 'W', 'Meena Bazaar', 'Biba', 'W', 'Aurelia', 'Libas', 'Global Desi', 'Biba', 'W'],
-  Sharara: ['W', 'Biba', 'Meena Bazaar', 'Kalki Fashion', 'W', 'Libas', 'Aurelia', 'Global Desi', 'Biba', 'FabIndia'],
-  Accessories: ['Tanishq', 'Aldo', 'Jimmy Choo', 'Tanishq', 'Swarovski', 'Tanishq', 'Aldo', 'Tanishq', 'Swarovski', 'Jimmy Choo'],
+  Lehenga: [
+    'Sabyasachi', 'Manish Malhotra', 'Tarun Tahiliani', 'Anita Dongre', 'Falguni Shane Peacock',
+    'Abu Jani Sandeep Khosla', 'Ritu Kumar', 'Varun Bahl', 'Rahul Mishra', 'Jayanti Reddy',
+    'Ridhi Mehra', 'Seema Gujral', 'Aisha Rao', 'Mahima Mahajan', 'Torani', 'Papa Don\'t Preach',
+    'Dolly J', 'Kalighata', 'Chamee & Palak', 'Nupur Kanoi', 'Vvani by Vani Vats',
+    'Rimple & Harpreet', 'Shyamal & Bhumika', 'Gopi Vaid', 'Devnaagri', 'House of Masaba',
+    'Kalki Fashion', 'Samyakk', 'Frontier Raas', 'Aza Fashions', "Pernia's Pop-Up Shop", 'Mohey',
+    'Koskii', 'Indya', 'Libas', 'Biba', 'W', 'Aurelia', 'Jaipur Kurti', 'Rangriti', 'Fabindia',
+    'Soch', 'Meena Bazaar', 'Chhabra 555', 'Rajwadi', 'Lashkaraa', 'Aachho',
+    'Label Shaurya Sanadhya', 'Pooja Peshoria', 'Paulmi & Harsh',
+  ],
+  Saree: [
+    'Sabyasachi', 'Ritu Kumar', 'Raw Mango', 'Torani', 'Anita Dongre', 'Manish Malhotra',
+    'Tarun Tahiliani', 'House of Masaba', 'Gaurang Shah', 'Ekaya Banaras', 'Tilfi', 'Nalli',
+    'Pothys', 'RMKV', 'Kalamandir', 'Kankatala', 'Tulsi Silks', 'Chennai Silks', 'Koskii',
+    'Kalki', 'Samyakk', 'Soch', 'Biba', 'W', 'Libas', 'Aurelia', 'Fabindia', 'Indya',
+    'Meena Bazaar', 'Chhabra 555', 'Frontier Raas', 'Aza', "Pernia's", 'Mohi', 'Rajwadi',
+    'Taneira', 'Suta', 'WeaverStory', 'Shobitam', 'Sacred Weaves', 'Mimamsaa', 'Vaayu',
+    'Devnaagri', 'Vvani', 'Mahima Mahajan', 'Ridhi Mehra', 'Seema Gujral', 'Jayanti Reddy',
+    'Rahul Mishra', 'Dolly J',
+  ],
+  Gown: [
+    'Manish Malhotra', 'Falguni Shane Peacock', 'Tarun Tahiliani', 'Gaurav Gupta', 'Amit Aggarwal',
+    'Dolly J', 'Seema Gujral', 'Ridhi Mehra', 'Mahima Mahajan', 'Aisha Rao', 'Chamee & Palak',
+    'Papa Don\'t Preach', 'Rahul Mishra', 'Varun Bahl', 'Shyamal & Bhumika', 'Vvani', 'Nupur Kanoi',
+    'Tamaraa', 'Label Nitika', 'Aroka', 'Suruchi Parakh', 'Nirmooha', 'Esha Koul', 'Priyal Prakash',
+    'Paulmi & Harsh', 'Kalki', 'Samyakk', 'Koskii', 'Frontier Raas', 'Aza', "Pernia's", 'Mohey',
+    'Indya', 'Libas', 'Biba', 'W', 'Aurelia', 'Soch', 'Fabindia', 'Meena Bazaar', 'Chhabra 555',
+    'Rajwadi', 'House of Masaba', 'Devnaagri', 'Torani', 'Anita Dongre', 'Ritu Kumar', 'Sabyasachi',
+    'Raw Mango', 'Jayanti Reddy',
+  ],
+  Anarkali: [
+    'Biba', 'W', 'Aurelia', 'Libas', 'Indya', 'Soch', 'Fabindia', 'Jaipur Kurti', 'Rangriti',
+    'Meena Bazaar', 'Chhabra 555', 'Mohey', 'Koskii', 'Kalki', 'Samyakk', 'Frontier Raas', 'Aza',
+    "Pernia's", 'Ritu Kumar', 'Anita Dongre', 'House of Masaba', 'Torani', 'Devnaagri',
+    'Mahima Mahajan', 'Ridhi Mehra', 'Seema Gujral', 'Aisha Rao', 'Vvani', 'Gopi Vaid',
+    'Chamee & Palak', 'Papa Don\'t Preach', 'Nupur Kanoi', 'Rahul Mishra', 'Shyamal & Bhumika',
+    'Dolly J', 'Varun Bahl', 'Tarun Tahiliani', 'Manish Malhotra', 'Sabyasachi', 'Raw Mango',
+    'Esha Koul', 'Nirmooha', 'Suruchi Parakh', 'Aroka', 'Label Nitika', 'Paulmi & Harsh',
+    'Priyal Prakash', 'Tamaraa', 'Jayanti Reddy', 'Kalighata',
+  ],
+  Sharara: [
+    'Biba', 'Libas', 'Indya', 'Aurelia', 'W', 'Soch', 'Fabindia', 'Mohey', 'Koskii', 'Kalki',
+    'Samyakk', 'Frontier Raas', 'Chhabra 555', 'Meena Bazaar', 'Rajwadi', 'Anita Dongre', 'Torani',
+    'Devnaagri', 'House of Masaba', 'Ritu Kumar', 'Ridhi Mehra', 'Seema Gujral', 'Mahima Mahajan',
+    'Aisha Rao', 'Vvani', 'Gopi Vaid', 'Chamee & Palak', 'Papa Don\'t Preach', 'Nupur Kanoi',
+    'Rahul Mishra', 'Dolly J', 'Shyamal & Bhumika', 'Varun Bahl', 'Tarun Tahiliani',
+    'Manish Malhotra', 'Sabyasachi', 'Raw Mango', 'Jayanti Reddy', 'Kalighata', 'Esha Koul',
+    'Nirmooha', 'Aroka', 'Label Nitika', 'Suruchi Parakh', 'Paulmi & Harsh', 'Priyal Prakash',
+    'Tamaraa', 'Pooja Peshoria', 'Label Shaurya Sanadhya', 'Lashkaraa',
+  ],
+  Accessories: [
+    'Tanishq', 'Kalyan Jewellers', 'Malabar Gold', 'Joyalukkas', 'PNG Jewellers', 'TBZ',
+    'Senco Gold', 'CaratLane', 'Bluestone', 'Hazoorilal', 'Amrapali', 'Tribe Amrapali', 'Zariin',
+    'Voylla', "Kushal's", 'Giva', 'Outhouse', 'The Jewel Gallery', 'Azotiique', 'Minerali',
+    'Curio Cottage', 'Pipa Bella', 'Rubans', 'Accessorize', 'Zara Accessories', 'H&M Accessories',
+    'Aldo Accessories', 'Charles & Keith', 'Titan', 'Fossil', 'Michael Kors', 'Daniel Wellington',
+    'Casio', 'Seiko', 'Citizen', 'Tissot', 'Da Milano', 'Hidesign', 'Lavie', 'Caprese', 'Baggit',
+    'Coach', 'Kate Spade', 'Guess', 'Aldo', 'Fizzy Goblet', 'Needledust', 'Steve Madden', 'Metro',
+    'Mochi', 'Bata',
+  ],
 };
+
 
 const colors = ['Red', 'Pink', 'Green', 'Maroon', 'Gold', 'Wine', 'Ivory', 'Coral', 'Turquoise', 'Midnight Blue', 'Blush', 'Silver', 'Emerald', 'Dusty Rose', 'Navy', 'Lavender', 'Peach', 'Rust', 'Teal', 'Plum', 'Sage', 'Cream', 'Copper', 'Rose Gold', 'Champagne', 'Burnt Orange', 'Forest', 'Honey', 'Amber', 'Pearl', 'Pewter', 'Nude', 'Moss', 'Sand', 'Ash', 'Crimson', 'Slate', 'Indigo', 'Taupe', 'Cognac', 'Mustard', 'Chocolate', 'Bronze', 'Titanium', 'Onyx', 'Lilac', 'Orchid', 'Magenta', 'Aqua', 'Lemon'];
 

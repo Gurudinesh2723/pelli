@@ -3,6 +3,11 @@ function sImg(keyword, i) {
   return `https://images.unsplash.com/photo-${ids[i % ids.length]}?w=600&h=400&fit=crop&auto=format&q=80`;
 }
 
+function sr(seed) {
+  const x = Math.sin(seed * 127.1 + 311.7) * 43758.5;
+  return x - Math.floor(x);
+}
+
 const decorData = [
   { name: 'Royal Mandap Decorators', cat: 'Mandap', loc: 'Mumbai', img: 'wedding-mandap', feat: ['Floral Mandap', 'LED Lighting', 'Royal Theme'] },
   { name: 'Blossom Floral Setup', cat: 'Floral', loc: 'Delhi', img: 'flower-arrangement', feat: ['Rose Petal Path', 'Floral Curtains', 'Centerpieces'] },
@@ -56,17 +61,132 @@ const decorData = [
   { name: 'Confetti Blast Entry', cat: 'Entry', loc: 'Mumbai', img: 'confetti-celebration', feat: ['Confetti Cannon', 'Sparklers', 'Grand Entry'] },
 ];
 
-export const decorators = decorData.map((d, i) => ({
-  id: `d${i + 1}`,
-  name: d.name,
-  category: d.cat,
-  price: 15000 + Math.floor(Math.random() * 285000),
-  rating: +(4.2 + Math.random() * 0.7).toFixed(1),
-  reviews: 80 + Math.floor(Math.random() * 450),
-  location: d.loc,
-  image: sImg(d.img, i),
-  features: d.feat,
-  description: `${d.name} — professional ${d.cat.toLowerCase()} decoration services in ${d.loc} for your dream wedding.`,
-}));
+const locToState = {
+  'Mumbai': 'Maharashtra', 'Delhi': 'Delhi', 'Bangalore': 'Karnataka', 'Jaipur': 'Rajasthan',
+  'Hyderabad': 'Telangana', 'Goa': 'Goa', 'Udaipur': 'Rajasthan', 'Pune': 'Maharashtra',
+  'Chennai': 'Tamil Nadu', 'Kolkata': 'West Bengal', 'All Cities': 'Pan India', 'Coorg': 'Karnataka',
+  'Kerala': 'Kerala', 'Agra': 'Uttar Pradesh', 'Chandigarh': 'Chandigarh', 'Ahmedabad': 'Gujarat',
+  'Ooty': 'Tamil Nadu', 'Shimla': 'Himachal Pradesh', 'Coimbatore': 'Tamil Nadu',
+  'Jodhpur': 'Rajasthan',
+};
+
+const catToDecorType = {
+  'Mandap': 'Mandap', 'Floral': 'Floral', 'Lighting': 'Lighting',
+  'Entry': 'Entry Decor', 'Stage': 'Stage Decor', 'Theme': 'Theme Decor',
+};
+
+const decorTypeExtended = [
+  'Mandap', 'Floral', 'Lighting', 'Entry Decor', 'Stage Decor', 'Theme Decor',
+  'Reception Decor', 'Haldi Decor', 'Mehendi Decor', 'Sangeet Decor',
+  'Engagement Decor', 'Wedding Decor', 'Luxury Decor', 'Traditional Decor',
+  'Destination Wedding Decor',
+];
+
+const styleList = [
+  'Traditional', 'Royal', 'Floral', 'Modern', 'Minimalist', 'Vintage',
+  'Luxury', 'Bollywood Theme', 'Palace Theme', 'Garden Theme', 'Beach Theme',
+  'South Indian Theme', 'North Indian Theme',
+];
+
+const eventPool = ['Wedding', 'Reception', 'Engagement', 'Haldi', 'Mehendi', 'Sangeet', 'Cocktail', 'Corporate Event'];
+
+const servicePool = [
+  'Floral Setup', 'Mandap Design', 'Stage Decoration', 'Lighting Setup',
+  'Entry Decor', 'Seating Arrangements', 'Table Decor', 'Backdrop Design', 'Photo Booth Setup',
+];
+
+const badgeCycle = [null, 'trending', null, 'new', null, null, 'top-rated', null, 'trending', null];
+
+const tierList = ['luxury', 'premium', 'budget'];
+
+const tierPriceRange = {
+  luxury: [100000, 500000],
+  premium: [40000, 150000],
+  budget: [15000, 60000],
+};
+
+export const decorators = decorData.map((d, i) => {
+  const s1 = sr(i + 1);
+  const s2 = sr(i + 2);
+  const s3 = sr(i + 3);
+  const s4 = sr(i + 4);
+  const s5 = sr(i + 5);
+  const s6 = sr(i + 6);
+  const s7 = sr(i + 7);
+  const s8 = sr(i + 8);
+  const s9 = sr(i + 9);
+  const s10 = sr(i + 10);
+
+  const tier = tierList[Math.floor(s1 * 3)];
+  const [pMin, pMax] = tierPriceRange[tier];
+  const price = pMin + Math.floor(s2 * (pMax - pMin));
+
+  const baseType = catToDecorType[d.cat] || 'Theme Decor';
+  const secondaryIdx = Math.floor(s3 * decorTypeExtended.length);
+  const decorType = s3 > 0.5 ? decorTypeExtended[secondaryIdx] : baseType;
+
+  const style = styleList[Math.floor(s4 * styleList.length)];
+
+  // Pick 2-5 events
+  const numEvents = 2 + Math.floor(s5 * 4);
+  const shuffledEvents = [...eventPool].sort((a, b) => sr(i + eventPool.indexOf(a)) - sr(i + eventPool.indexOf(b)));
+  const events = shuffledEvents.slice(0, numEvents);
+
+  const experience = 3 + Math.floor(s6 * 13);
+  const eventsCompleted = 100 + Math.floor(s7 * 901);
+  const teamSize = 5 + Math.floor(s8 * 46);
+  const portfolioCount = 50 + Math.floor(s9 * 451);
+  const verified = s10 < 0.7;
+
+  // Pick 3-6 services
+  const numServices = 3 + Math.floor(sr(i + 11) * 4);
+  const shuffledServices = [...servicePool].sort((a, b) => sr(i + servicePool.indexOf(a) + 20) - sr(i + servicePool.indexOf(b) + 20));
+  const services = shuffledServices.slice(0, numServices);
+
+  const badge = badgeCycle[i % badgeCycle.length];
+
+  return {
+    id: `d${i + 1}`,
+    name: d.name,
+    category: d.cat,
+    price,
+    rating: +(4.2 + s1 * 0.7).toFixed(1),
+    reviews: 80 + Math.floor(s2 * 450),
+    location: d.loc,
+    image: sImg(d.img, i),
+    features: d.feat,
+    description: `${d.name} — professional ${d.cat.toLowerCase()} decoration services in ${d.loc} for your dream wedding.`,
+    state: locToState[d.loc] || 'Maharashtra',
+    decorType,
+    style,
+    events,
+    tier,
+    experience,
+    eventsCompleted,
+    teamSize,
+    portfolioCount,
+    verified,
+    services,
+    badge,
+  };
+});
 
 export const decoratorCategories = ['All', 'Mandap', 'Floral', 'Lighting', 'Entry', 'Stage', 'Theme'];
+
+export const decoratorTypes = ['All', 'Mandap', 'Floral', 'Lighting', 'Entry Decor', 'Stage Decor', 'Theme Decor', 'Reception Decor', 'Haldi Decor', 'Mehendi Decor', 'Sangeet Decor', 'Engagement Decor', 'Wedding Decor', 'Luxury Decor', 'Traditional Decor', 'Destination Wedding Decor'];
+
+export const decoratorStyles = ['All', 'Traditional', 'Royal', 'Floral', 'Modern', 'Minimalist', 'Vintage', 'Luxury', 'Bollywood Theme', 'Palace Theme', 'Garden Theme', 'Beach Theme', 'South Indian Theme', 'North Indian Theme'];
+
+export const decoratorEventTypes = ['All', 'Wedding', 'Reception', 'Engagement', 'Haldi', 'Mehendi', 'Sangeet', 'Cocktail', 'Corporate Event'];
+
+export const decoratorBudgetRanges = [
+  { label: 'All', min: 0, max: Infinity },
+  { label: 'Under ₹25,000', min: 0, max: 25000 },
+  { label: '₹25K–₹50K', min: 25000, max: 50000 },
+  { label: '₹50K–₹1 Lakh', min: 50000, max: 100000 },
+  { label: '₹1L–₹3 Lakhs', min: 100000, max: 300000 },
+  { label: '₹3L–₹5 Lakhs', min: 300000, max: 500000 },
+  { label: '₹5 Lakhs+', min: 500000, max: Infinity },
+];
+
+export const decoratorQuickTabs = ['All', 'Trending', 'Luxury', 'Budget', 'Most Booked', 'Top Rated', 'New Decorators'];

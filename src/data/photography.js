@@ -3,70 +3,176 @@ function sImg(keyword, i) {
   return `https://images.unsplash.com/photo-${ids[i % ids.length]}?w=600&h=400&fit=crop&auto=format&q=80`;
 }
 
+const badges = [null,'trending',null,'new',null,null,'most-booked',null,'trending',null];
+
 const photoData = [
-  { name: 'PixelPerfect Studios', cat: 'Photography', loc: 'Mumbai', img: 'wedding-photography', feat: ['Pre-Wedding', 'Drone', 'Album'] },
-  { name: 'DreamFrame Films', cat: 'Videography', loc: 'Delhi', img: 'wedding-film', feat: ['Cinematic', '4K', 'Highlight Reel'] },
-  { name: 'SkyView Drones', cat: 'Drone', loc: 'Bangalore', img: 'drone-photography', feat: ['Aerial Shots', '4K Drone', 'Venue Coverage'] },
-  { name: 'Album Art Studio', cat: 'Album', loc: 'Chennai', img: 'photo-album', feat: ['Leather Album', '100 Pages', 'Box'] },
-  { name: 'PreWed Wanderers', cat: 'Pre-Wedding', loc: 'Jaipur', img: 'pre-wedding-shoot', feat: ['Outdoor', 'Destination', 'Styling'] },
-  { name: 'Golden Hour Films', cat: 'Videography', loc: 'Hyderabad', img: 'golden-hour', feat: ['Same Day Edit', 'Teaser', 'Full Film'] },
-  { name: 'CandidClick Pro', cat: 'Photography', loc: 'Pune', img: 'candid-photography', feat: ['Candid', 'Traditional', 'All Events'] },
-  { name: 'Studio Lumière', cat: 'Photography', loc: 'Kolkata', img: 'fine-art-photography', feat: ['Fine Art', 'Editorial', 'Magazine Style'] },
-  { name: 'Reel Stories', cat: 'Videography', loc: 'Goa', img: 'video-production', feat: ['Instagram Reels', 'Short Film', 'Music Video'] },
-  { name: 'PhotoBooth Fun', cat: 'Album', loc: 'All Cities', img: 'photo-booth', feat: ['Photo Booth', 'Props', 'Instant Prints'] },
-  { name: 'Eternal Frames Studio', cat: 'Photography', loc: 'Mumbai', img: 'portrait-photography', feat: ['Portrait', 'Lifestyle', 'Fashion'] },
-  { name: 'Cinematic Vows Films', cat: 'Videography', loc: 'Delhi', img: 'cinematic-wedding', feat: ['Dolly Shots', 'Gimbal', '8K Ready'] },
-  { name: 'AeroCam Drone Pro', cat: 'Drone', loc: 'Jaipur', img: 'aerial-view', feat: ['360° Panorama', 'Time Lapse', 'Night Drone'] },
-  { name: 'Heritage Album House', cat: 'Album', loc: 'Hyderabad', img: 'vintage-album', feat: ['Heritage Style', 'Canvas Print', 'Frame'] },
-  { name: 'Destination PreWed', cat: 'Pre-Wedding', loc: 'Goa', img: 'beach-photoshoot', feat: ['Beach Shoot', 'Sunset Theme', 'Wardrobe'] },
-  { name: 'Monochrome Studios', cat: 'Photography', loc: 'Bangalore', img: 'black-white-photo', feat: ['Black & White', 'Artistic', 'Moody'] },
-  { name: 'WeddingCinema HD', cat: 'Videography', loc: 'Chennai', img: 'hd-video', feat: ['Multi Camera', 'Crane', 'Steadicam'] },
-  { name: 'BirdEye Drones', cat: 'Drone', loc: 'Kerala', img: 'nature-aerial', feat: ['Backwater Aerial', 'Green Coverage', 'Scenic'] },
-  { name: 'Photobook Creators', cat: 'Album', loc: 'Pune', img: 'wedding-album', feat: ['Flush Mount', 'Acrylic Cover', '200 Pages'] },
-  { name: 'Mountain PreWed Co', cat: 'Pre-Wedding', loc: 'Manali', img: 'mountain-photoshoot', feat: ['Snow Shoot', 'Adventure', 'Trekking'] },
-  { name: 'Shutterbug Pro', cat: 'Photography', loc: 'Delhi', img: 'camera-lens', feat: ['Event Coverage', 'Group Photos', 'Editing'] },
-  { name: 'VowTales Cinematics', cat: 'Videography', loc: 'Mumbai', img: 'filmmaking', feat: ['Documentary Style', 'Voice Over', 'Aerial'] },
-  { name: 'SkyScope Aerials', cat: 'Drone', loc: 'Hyderabad', img: 'drone-camera', feat: ['FPV Drone', 'Cinematic Drone', 'Indoor Drone'] },
-  { name: 'Digital Diary Albums', cat: 'Album', loc: 'Bangalore', img: 'digital-album', feat: ['Digital Album', 'USB Drive', 'Cloud Access'] },
-  { name: 'Palace PreWed Shoots', cat: 'Pre-Wedding', loc: 'Udaipur', img: 'palace-photoshoot', feat: ['Palace Backdrop', 'Royal Theme', 'Vintage'] },
-  { name: 'Flash Forward Studio', cat: 'Photography', loc: 'Ahmedabad', img: 'studio-photography', feat: ['Studio Shoot', 'Props', 'Backdrops'] },
-  { name: 'LiveStream Weddings', cat: 'Videography', loc: 'All Cities', img: 'live-streaming', feat: ['Live Stream', 'YouTube', 'Multi Platform'] },
-  { name: 'MicroDrone Shots', cat: 'Drone', loc: 'Goa', img: 'micro-drone', feat: ['Indoor Drone', 'Close Shots', 'Mini Drone'] },
-  { name: 'Luxury Album House', cat: 'Album', loc: 'Mumbai', img: 'luxury-album', feat: ['Gold Embossed', 'Silk Box', 'Premium Print'] },
-  { name: 'Forest PreWed Studio', cat: 'Pre-Wedding', loc: 'Coorg', img: 'forest-photoshoot', feat: ['Forest Theme', 'Misty Shots', 'Nature'] },
-  { name: 'Aperture Artists', cat: 'Photography', loc: 'Kerala', img: 'artistic-photography', feat: ['Artistic', 'Backwater Shoot', 'Traditional'] },
-  { name: 'WedFilms Production', cat: 'Videography', loc: 'Jaipur', img: 'film-production', feat: ['Feature Film', '45 Min Movie', 'Script'] },
-  { name: 'NightSky Drones', cat: 'Drone', loc: 'Delhi', img: 'night-drone', feat: ['Night Aerial', 'LED Drone', 'Light Painting'] },
-  { name: 'Rustic Album Studio', cat: 'Album', loc: 'Chandigarh', img: 'rustic-album', feat: ['Wooden Cover', 'Handmade', 'Vintage'] },
-  { name: 'Heritage PreWed Clicks', cat: 'Pre-Wedding', loc: 'Jodhpur', img: 'heritage-photoshoot', feat: ['Fort Shoot', 'Blue City', 'Cultural'] },
-  { name: 'Bokeh Masters', cat: 'Photography', loc: 'Lucknow', img: 'bokeh-photography', feat: ['Night Photography', 'Bokeh', 'Light Play'] },
-  { name: 'ReelCraft Cinema', cat: 'Videography', loc: 'Bangalore', img: 'cinema-camera', feat: ['Red Camera', 'Film Grade', 'Color Grading'] },
-  { name: 'SwarmDrone Show', cat: 'Drone', loc: 'Mumbai', img: 'drone-swarm', feat: ['Drone Light Show', '50 Drones', 'Formation'] },
-  { name: 'Magazine Album Pro', cat: 'Album', loc: 'Delhi', img: 'magazine-album', feat: ['Magazine Style', 'Glossy', 'Coffee Table'] },
-  { name: 'Underwater PreWed', cat: 'Pre-Wedding', loc: 'Andaman', img: 'underwater-photography', feat: ['Underwater', 'Scuba', 'Coral Reef'] },
-  { name: 'Tableau Studios', cat: 'Photography', loc: 'Chennai', img: 'tableau-photography', feat: ['Posed', 'Family Groups', 'Formal'] },
-  { name: 'HyperLapse Films', cat: 'Videography', loc: 'Pune', img: 'timelapse', feat: ['Hyperlapse', 'Time Lapse', 'Motion'] },
-  { name: 'RacingDrone FPV', cat: 'Drone', loc: 'Bangalore', img: 'fpv-drone', feat: ['FPV Racing', 'Through Building', 'Dynamic'] },
-  { name: 'Minimalist Album Art', cat: 'Album', loc: 'Hyderabad', img: 'minimal-album', feat: ['Clean Design', 'White Space', 'Modern'] },
-  { name: 'Vintage PreWed Studio', cat: 'Pre-Wedding', loc: 'Mysore', img: 'vintage-photoshoot', feat: ['Vintage Theme', 'Old Car', 'Retro'] },
-  { name: 'ChromaZone Studios', cat: 'Photography', loc: 'Goa', img: 'colorful-photography', feat: ['Vibrant Colors', 'Beach', 'Fun'] },
-  { name: 'WedDoc Films', cat: 'Videography', loc: 'Kolkata', img: 'documentary-film', feat: ['Documentary', 'Interview Style', 'Story'] },
-  { name: 'CopperDrone Aviation', cat: 'Drone', loc: 'Chennai', img: 'aviation-drone', feat: ['Heavy Lift', 'Cinema Camera', 'Stabilized'] },
-  { name: 'Pop Art Album Studio', cat: 'Album', loc: 'Mumbai', img: 'pop-art', feat: ['Pop Art Style', 'Caricature', 'Fun Album'] },
-  { name: 'City PreWed Shoots', cat: 'Pre-Wedding', loc: 'Mumbai', img: 'city-photoshoot', feat: ['Urban', 'Street Style', 'Cafe Shoot'] },
+  // ── Original 51 items (1–51) ──────────────────────────────────────────
+  { name: 'PixelPerfect Studios', cat: 'Photography', loc: 'Mumbai', img: 'wedding-photography', feat: ['Pre-Wedding', 'Drone', 'Album'], state: 'Maharashtra', shootStyle: 'Candid', eventTypes: ['Wedding','Reception','Pre-Wedding'], tier: 'premium', experience: 8, weddingsCovered: 450, teamSize: 6, verified: true, portfolioCount: 800, destinationAvailable: true, packageIncludes: ['Photography','Album','Drone Coverage'] },
+  { name: 'DreamFrame Films', cat: 'Videography', loc: 'Delhi', img: 'wedding-film', feat: ['Cinematic', '4K', 'Highlight Reel'], state: 'Delhi', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception','Sangeet'], tier: 'luxury', experience: 12, weddingsCovered: 900, teamSize: 10, verified: true, portfolioCount: 1200, destinationAvailable: true, packageIncludes: ['Videography','Drone Coverage','Same Day Edit'] },
+  { name: 'SkyView Drones', cat: 'Drone', loc: 'Bangalore', img: 'drone-photography', feat: ['Aerial Shots', '4K Drone', 'Venue Coverage'], state: 'Karnataka', shootStyle: 'Modern', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 5, weddingsCovered: 250, teamSize: 4, verified: true, portfolioCount: 400, destinationAvailable: false, packageIncludes: ['Drone Coverage','Videography'] },
+  { name: 'Album Art Studio', cat: 'Album', loc: 'Chennai', img: 'photo-album', feat: ['Leather Album', '100 Pages', 'Box'], state: 'Tamil Nadu', shootStyle: 'Traditional', eventTypes: ['Wedding','Reception','Engagement'], tier: 'budget', experience: 6, weddingsCovered: 320, teamSize: 3, verified: true, portfolioCount: 500, destinationAvailable: false, packageIncludes: ['Album','Photography'] },
+  { name: 'PreWed Wanderers', cat: 'Pre-Wedding', loc: 'Jaipur', img: 'pre-wedding-shoot', feat: ['Outdoor', 'Destination', 'Styling'], state: 'Rajasthan', shootStyle: 'Destination', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'premium', experience: 7, weddingsCovered: 380, teamSize: 5, verified: true, portfolioCount: 650, destinationAvailable: true, packageIncludes: ['Photography','Videography','Reel Creation'] },
+  { name: 'Golden Hour Films', cat: 'Videography', loc: 'Hyderabad', img: 'golden-hour', feat: ['Same Day Edit', 'Teaser', 'Full Film'], state: 'Telangana', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception','Haldi'], tier: 'premium', experience: 9, weddingsCovered: 520, teamSize: 7, verified: true, portfolioCount: 900, destinationAvailable: true, packageIncludes: ['Videography','Same Day Edit','Reel Creation'] },
+  { name: 'CandidClick Pro', cat: 'Photography', loc: 'Pune', img: 'candid-photography', feat: ['Candid', 'Traditional', 'All Events'], state: 'Maharashtra', shootStyle: 'Candid', eventTypes: ['Wedding','Reception','Mehendi','Sangeet'], tier: 'budget', experience: 4, weddingsCovered: 180, teamSize: 3, verified: false, portfolioCount: 300, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+  { name: 'Studio Lumière', cat: 'Photography', loc: 'Kolkata', img: 'fine-art-photography', feat: ['Fine Art', 'Editorial', 'Magazine Style'], state: 'West Bengal', shootStyle: 'Editorial', eventTypes: ['Wedding','Pre-Wedding','Engagement'], tier: 'luxury', experience: 14, weddingsCovered: 1100, teamSize: 12, verified: true, portfolioCount: 1800, destinationAvailable: true, packageIncludes: ['Photography','Album','Drone Coverage'] },
+  { name: 'Reel Stories', cat: 'Videography', loc: 'Goa', img: 'video-production', feat: ['Instagram Reels', 'Short Film', 'Music Video'], state: 'Goa', shootStyle: 'Modern', eventTypes: ['Wedding','Sangeet','Couple Shoot'], tier: 'premium', experience: 6, weddingsCovered: 300, teamSize: 5, verified: true, portfolioCount: 550, destinationAvailable: true, packageIncludes: ['Videography','Reel Creation'] },
+  { name: 'PhotoBooth Fun', cat: 'Album', loc: 'All Cities', img: 'photo-booth', feat: ['Photo Booth', 'Props', 'Instant Prints'], state: 'Maharashtra', shootStyle: 'Modern', eventTypes: ['Wedding','Reception','Sangeet'], tier: 'budget', experience: 3, weddingsCovered: 150, teamSize: 2, verified: false, portfolioCount: 200, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+  { name: 'Eternal Frames Studio', cat: 'Photography', loc: 'Mumbai', img: 'portrait-photography', feat: ['Portrait', 'Lifestyle', 'Fashion'], state: 'Maharashtra', shootStyle: 'Artistic', eventTypes: ['Wedding','Pre-Wedding','Couple Shoot'], tier: 'luxury', experience: 11, weddingsCovered: 800, teamSize: 9, verified: true, portfolioCount: 1400, destinationAvailable: true, packageIncludes: ['Photography','Videography','Album'] },
+  { name: 'Cinematic Vows Films', cat: 'Videography', loc: 'Delhi', img: 'cinematic-wedding', feat: ['Dolly Shots', 'Gimbal', '8K Ready'], state: 'Delhi', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception'], tier: 'luxury', experience: 13, weddingsCovered: 950, teamSize: 11, verified: true, portfolioCount: 1500, destinationAvailable: true, packageIncludes: ['Videography','Drone Coverage','Same Day Edit'] },
+  { name: 'AeroCam Drone Pro', cat: 'Drone', loc: 'Jaipur', img: 'aerial-view', feat: ['360° Panorama', 'Time Lapse', 'Night Drone'], state: 'Rajasthan', shootStyle: 'Modern', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 4, weddingsCovered: 200, teamSize: 3, verified: true, portfolioCount: 350, destinationAvailable: true, packageIncludes: ['Drone Coverage'] },
+  { name: 'Heritage Album House', cat: 'Album', loc: 'Hyderabad', img: 'vintage-album', feat: ['Heritage Style', 'Canvas Print', 'Frame'], state: 'Telangana', shootStyle: 'Vintage', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 10, weddingsCovered: 600, teamSize: 5, verified: true, portfolioCount: 700, destinationAvailable: false, packageIncludes: ['Album','Photography'] },
+  { name: 'Destination PreWed', cat: 'Pre-Wedding', loc: 'Goa', img: 'beach-photoshoot', feat: ['Beach Shoot', 'Sunset Theme', 'Wardrobe'], state: 'Goa', shootStyle: 'Destination', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'luxury', experience: 8, weddingsCovered: 400, teamSize: 6, verified: true, portfolioCount: 850, destinationAvailable: true, packageIncludes: ['Photography','Videography','Reel Creation'] },
+  { name: 'Monochrome Studios', cat: 'Photography', loc: 'Bangalore', img: 'black-white-photo', feat: ['Black & White', 'Artistic', 'Moody'], state: 'Karnataka', shootStyle: 'Artistic', eventTypes: ['Wedding','Engagement','Pre-Wedding'], tier: 'premium', experience: 7, weddingsCovered: 350, teamSize: 4, verified: true, portfolioCount: 600, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+  { name: 'WeddingCinema HD', cat: 'Videography', loc: 'Chennai', img: 'hd-video', feat: ['Multi Camera', 'Crane', 'Steadicam'], state: 'Tamil Nadu', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception','Sangeet'], tier: 'luxury', experience: 15, weddingsCovered: 1200, teamSize: 14, verified: true, portfolioCount: 2000, destinationAvailable: true, packageIncludes: ['Videography','Drone Coverage','Same Day Edit','Reel Creation'] },
+  { name: 'BirdEye Drones', cat: 'Drone', loc: 'Kerala', img: 'nature-aerial', feat: ['Backwater Aerial', 'Green Coverage', 'Scenic'], state: 'Kerala', shootStyle: 'Modern', eventTypes: ['Wedding'], tier: 'budget', experience: 3, weddingsCovered: 120, teamSize: 2, verified: false, portfolioCount: 180, destinationAvailable: false, packageIncludes: ['Drone Coverage'] },
+  { name: 'Photobook Creators', cat: 'Album', loc: 'Pune', img: 'wedding-album', feat: ['Flush Mount', 'Acrylic Cover', '200 Pages'], state: 'Maharashtra', shootStyle: 'Traditional', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 8, weddingsCovered: 480, teamSize: 4, verified: true, portfolioCount: 550, destinationAvailable: false, packageIncludes: ['Album'] },
+  { name: 'Mountain PreWed Co', cat: 'Pre-Wedding', loc: 'Manali', img: 'mountain-photoshoot', feat: ['Snow Shoot', 'Adventure', 'Trekking'], state: 'Himachal Pradesh', shootStyle: 'Destination', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'premium', experience: 5, weddingsCovered: 220, teamSize: 4, verified: true, portfolioCount: 400, destinationAvailable: true, packageIncludes: ['Photography','Videography'] },
+  { name: 'Shutterbug Pro', cat: 'Photography', loc: 'Delhi', img: 'camera-lens', feat: ['Event Coverage', 'Group Photos', 'Editing'], state: 'Delhi', shootStyle: 'Traditional', eventTypes: ['Wedding','Reception','Haldi','Mehendi'], tier: 'budget', experience: 3, weddingsCovered: 140, teamSize: 3, verified: false, portfolioCount: 250, destinationAvailable: false, packageIncludes: ['Photography'] },
+  { name: 'VowTales Cinematics', cat: 'Videography', loc: 'Mumbai', img: 'filmmaking', feat: ['Documentary Style', 'Voice Over', 'Aerial'], state: 'Maharashtra', shootStyle: 'Documentary', eventTypes: ['Wedding','Reception','Engagement'], tier: 'luxury', experience: 11, weddingsCovered: 750, teamSize: 9, verified: true, portfolioCount: 1300, destinationAvailable: true, packageIncludes: ['Videography','Drone Coverage','Same Day Edit'] },
+  { name: 'SkyScope Aerials', cat: 'Drone', loc: 'Hyderabad', img: 'drone-camera', feat: ['FPV Drone', 'Cinematic Drone', 'Indoor Drone'], state: 'Telangana', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 6, weddingsCovered: 280, teamSize: 4, verified: true, portfolioCount: 420, destinationAvailable: true, packageIncludes: ['Drone Coverage','Videography'] },
+  { name: 'Digital Diary Albums', cat: 'Album', loc: 'Bangalore', img: 'digital-album', feat: ['Digital Album', 'USB Drive', 'Cloud Access'], state: 'Karnataka', shootStyle: 'Modern', eventTypes: ['Wedding','Reception'], tier: 'budget', experience: 2, weddingsCovered: 80, teamSize: 2, verified: false, portfolioCount: 120, destinationAvailable: false, packageIncludes: ['Album'] },
+  { name: 'Palace PreWed Shoots', cat: 'Pre-Wedding', loc: 'Udaipur', img: 'palace-photoshoot', feat: ['Palace Backdrop', 'Royal Theme', 'Vintage'], state: 'Rajasthan', shootStyle: 'Luxury', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'luxury', experience: 10, weddingsCovered: 600, teamSize: 8, verified: true, portfolioCount: 1000, destinationAvailable: true, packageIncludes: ['Photography','Videography','Drone Coverage','Reel Creation'] },
+  { name: 'Flash Forward Studio', cat: 'Photography', loc: 'Ahmedabad', img: 'studio-photography', feat: ['Studio Shoot', 'Props', 'Backdrops'], state: 'Gujarat', shootStyle: 'Modern', eventTypes: ['Wedding','Engagement'], tier: 'budget', experience: 4, weddingsCovered: 190, teamSize: 3, verified: true, portfolioCount: 280, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+  { name: 'LiveStream Weddings', cat: 'Videography', loc: 'All Cities', img: 'live-streaming', feat: ['Live Stream', 'YouTube', 'Multi Platform'], state: 'Maharashtra', shootStyle: 'Modern', eventTypes: ['Wedding','Reception','Engagement'], tier: 'budget', experience: 3, weddingsCovered: 100, teamSize: 3, verified: true, portfolioCount: 150, destinationAvailable: true, packageIncludes: ['Videography'] },
+  { name: 'MicroDrone Shots', cat: 'Drone', loc: 'Goa', img: 'micro-drone', feat: ['Indoor Drone', 'Close Shots', 'Mini Drone'], state: 'Goa', shootStyle: 'Modern', eventTypes: ['Wedding','Reception'], tier: 'budget', experience: 2, weddingsCovered: 60, teamSize: 2, verified: false, portfolioCount: 100, destinationAvailable: false, packageIncludes: ['Drone Coverage'] },
+  { name: 'Luxury Album House', cat: 'Album', loc: 'Mumbai', img: 'luxury-album', feat: ['Gold Embossed', 'Silk Box', 'Premium Print'], state: 'Maharashtra', shootStyle: 'Luxury', eventTypes: ['Wedding','Reception'], tier: 'luxury', experience: 12, weddingsCovered: 850, teamSize: 6, verified: true, portfolioCount: 1100, destinationAvailable: false, packageIncludes: ['Album','Photography'] },
+  { name: 'Forest PreWed Studio', cat: 'Pre-Wedding', loc: 'Coorg', img: 'forest-photoshoot', feat: ['Forest Theme', 'Misty Shots', 'Nature'], state: 'Karnataka', shootStyle: 'Artistic', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'premium', experience: 6, weddingsCovered: 280, teamSize: 4, verified: true, portfolioCount: 450, destinationAvailable: true, packageIncludes: ['Photography','Videography'] },
+  { name: 'Aperture Artists', cat: 'Photography', loc: 'Kerala', img: 'artistic-photography', feat: ['Artistic', 'Backwater Shoot', 'Traditional'], state: 'Kerala', shootStyle: 'Artistic', eventTypes: ['Wedding','Reception','Haldi'], tier: 'premium', experience: 9, weddingsCovered: 500, teamSize: 6, verified: true, portfolioCount: 750, destinationAvailable: true, packageIncludes: ['Photography','Album','Drone Coverage'] },
+  { name: 'WedFilms Production', cat: 'Videography', loc: 'Jaipur', img: 'film-production', feat: ['Feature Film', '45 Min Movie', 'Script'], state: 'Rajasthan', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception'], tier: 'luxury', experience: 14, weddingsCovered: 1050, teamSize: 13, verified: true, portfolioCount: 1700, destinationAvailable: true, packageIncludes: ['Videography','Drone Coverage','Same Day Edit','Reel Creation'] },
+  { name: 'NightSky Drones', cat: 'Drone', loc: 'Delhi', img: 'night-drone', feat: ['Night Aerial', 'LED Drone', 'Light Painting'], state: 'Delhi', shootStyle: 'Artistic', eventTypes: ['Wedding','Reception','Sangeet'], tier: 'premium', experience: 5, weddingsCovered: 230, teamSize: 4, verified: true, portfolioCount: 380, destinationAvailable: true, packageIncludes: ['Drone Coverage'] },
+  { name: 'Rustic Album Studio', cat: 'Album', loc: 'Chandigarh', img: 'rustic-album', feat: ['Wooden Cover', 'Handmade', 'Vintage'], state: 'Punjab', shootStyle: 'Vintage', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 7, weddingsCovered: 340, teamSize: 3, verified: true, portfolioCount: 500, destinationAvailable: false, packageIncludes: ['Album'] },
+  { name: 'Heritage PreWed Clicks', cat: 'Pre-Wedding', loc: 'Jodhpur', img: 'heritage-photoshoot', feat: ['Fort Shoot', 'Blue City', 'Cultural'], state: 'Rajasthan', shootStyle: 'Vintage', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'premium', experience: 8, weddingsCovered: 410, teamSize: 5, verified: true, portfolioCount: 680, destinationAvailable: true, packageIncludes: ['Photography','Videography'] },
+  { name: 'Bokeh Masters', cat: 'Photography', loc: 'Lucknow', img: 'bokeh-photography', feat: ['Night Photography', 'Bokeh', 'Light Play'], state: 'Uttar Pradesh', shootStyle: 'Artistic', eventTypes: ['Wedding','Sangeet','Reception'], tier: 'premium', experience: 7, weddingsCovered: 360, teamSize: 4, verified: true, portfolioCount: 580, destinationAvailable: false, packageIncludes: ['Photography'] },
+  { name: 'ReelCraft Cinema', cat: 'Videography', loc: 'Bangalore', img: 'cinema-camera', feat: ['Red Camera', 'Film Grade', 'Color Grading'], state: 'Karnataka', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception','Engagement'], tier: 'luxury', experience: 10, weddingsCovered: 700, teamSize: 8, verified: true, portfolioCount: 1200, destinationAvailable: true, packageIncludes: ['Videography','Same Day Edit','Reel Creation'] },
+  { name: 'SwarmDrone Show', cat: 'Drone', loc: 'Mumbai', img: 'drone-swarm', feat: ['Drone Light Show', '50 Drones', 'Formation'], state: 'Maharashtra', shootStyle: 'Modern', eventTypes: ['Wedding','Reception','Sangeet'], tier: 'luxury', experience: 6, weddingsCovered: 180, teamSize: 10, verified: true, portfolioCount: 300, destinationAvailable: true, packageIncludes: ['Drone Coverage'] },
+  { name: 'Magazine Album Pro', cat: 'Album', loc: 'Delhi', img: 'magazine-album', feat: ['Magazine Style', 'Glossy', 'Coffee Table'], state: 'Delhi', shootStyle: 'Editorial', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 9, weddingsCovered: 540, teamSize: 5, verified: true, portfolioCount: 700, destinationAvailable: false, packageIncludes: ['Album','Photography'] },
+  { name: 'Underwater PreWed', cat: 'Pre-Wedding', loc: 'Andaman', img: 'underwater-photography', feat: ['Underwater', 'Scuba', 'Coral Reef'], state: 'Andaman & Nicobar', shootStyle: 'Destination', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'luxury', experience: 9, weddingsCovered: 300, teamSize: 6, verified: true, portfolioCount: 500, destinationAvailable: true, packageIncludes: ['Photography','Videography','Reel Creation'] },
+  { name: 'Tableau Studios', cat: 'Photography', loc: 'Chennai', img: 'tableau-photography', feat: ['Posed', 'Family Groups', 'Formal'], state: 'Tamil Nadu', shootStyle: 'Traditional', eventTypes: ['Wedding','Reception','Engagement'], tier: 'budget', experience: 5, weddingsCovered: 260, teamSize: 3, verified: true, portfolioCount: 350, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+  { name: 'HyperLapse Films', cat: 'Videography', loc: 'Pune', img: 'timelapse', feat: ['Hyperlapse', 'Time Lapse', 'Motion'], state: 'Maharashtra', shootStyle: 'Modern', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 5, weddingsCovered: 240, teamSize: 4, verified: true, portfolioCount: 380, destinationAvailable: false, packageIncludes: ['Videography'] },
+  { name: 'RacingDrone FPV', cat: 'Drone', loc: 'Bangalore', img: 'fpv-drone', feat: ['FPV Racing', 'Through Building', 'Dynamic'], state: 'Karnataka', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 4, weddingsCovered: 160, teamSize: 3, verified: true, portfolioCount: 270, destinationAvailable: true, packageIncludes: ['Drone Coverage','Videography'] },
+  { name: 'Minimalist Album Art', cat: 'Album', loc: 'Hyderabad', img: 'minimal-album', feat: ['Clean Design', 'White Space', 'Modern'], state: 'Telangana', shootStyle: 'Modern', eventTypes: ['Wedding','Reception'], tier: 'budget', experience: 3, weddingsCovered: 110, teamSize: 2, verified: false, portfolioCount: 160, destinationAvailable: false, packageIncludes: ['Album'] },
+  { name: 'Vintage PreWed Studio', cat: 'Pre-Wedding', loc: 'Mysore', img: 'vintage-photoshoot', feat: ['Vintage Theme', 'Old Car', 'Retro'], state: 'Karnataka', shootStyle: 'Vintage', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'budget', experience: 4, weddingsCovered: 170, teamSize: 3, verified: false, portfolioCount: 280, destinationAvailable: false, packageIncludes: ['Photography'] },
+  { name: 'ChromaZone Studios', cat: 'Photography', loc: 'Goa', img: 'colorful-photography', feat: ['Vibrant Colors', 'Beach', 'Fun'], state: 'Goa', shootStyle: 'Modern', eventTypes: ['Wedding','Engagement','Couple Shoot'], tier: 'premium', experience: 6, weddingsCovered: 310, teamSize: 5, verified: true, portfolioCount: 520, destinationAvailable: true, packageIncludes: ['Photography','Reel Creation'] },
+  { name: 'WedDoc Films', cat: 'Videography', loc: 'Kolkata', img: 'documentary-film', feat: ['Documentary', 'Interview Style', 'Story'], state: 'West Bengal', shootStyle: 'Documentary', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 8, weddingsCovered: 420, teamSize: 6, verified: true, portfolioCount: 680, destinationAvailable: false, packageIncludes: ['Videography','Same Day Edit'] },
+  { name: 'CopperDrone Aviation', cat: 'Drone', loc: 'Chennai', img: 'aviation-drone', feat: ['Heavy Lift', 'Cinema Camera', 'Stabilized'], state: 'Tamil Nadu', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception'], tier: 'luxury', experience: 7, weddingsCovered: 300, teamSize: 5, verified: true, portfolioCount: 450, destinationAvailable: true, packageIncludes: ['Drone Coverage','Videography'] },
+  { name: 'Pop Art Album Studio', cat: 'Album', loc: 'Mumbai', img: 'pop-art', feat: ['Pop Art Style', 'Caricature', 'Fun Album'], state: 'Maharashtra', shootStyle: 'Artistic', eventTypes: ['Wedding','Reception','Sangeet'], tier: 'budget', experience: 3, weddingsCovered: 90, teamSize: 2, verified: false, portfolioCount: 130, destinationAvailable: false, packageIncludes: ['Album'] },
+  { name: 'City PreWed Shoots', cat: 'Pre-Wedding', loc: 'Mumbai', img: 'city-photoshoot', feat: ['Urban', 'Street Style', 'Cafe Shoot'], state: 'Maharashtra', shootStyle: 'Modern', eventTypes: ['Pre-Wedding','Couple Shoot'], tier: 'budget', experience: 3, weddingsCovered: 130, teamSize: 3, verified: false, portfolioCount: 200, destinationAvailable: false, packageIncludes: ['Photography'] },
+  { name: 'Prism Light Photography', cat: 'Photography', loc: 'Chandigarh', img: 'prism-photography', feat: ['Creative Lighting', 'Prism Effects', 'Color Splash'], state: 'Punjab', shootStyle: 'Artistic', eventTypes: ['Wedding','Pre-Wedding','Couple Shoot'], tier: 'premium', experience: 6, weddingsCovered: 290, teamSize: 4, verified: true, portfolioCount: 480, destinationAvailable: true, packageIncludes: ['Photography','Reel Creation'] },
+
+  // ── New 30 items (52–81): 2 per new category ─────────────────────────
+
+  // Wedding Photography (52–53)
+  { name: 'Royal Lens Wedding Studio', cat: 'Wedding Photography', loc: 'Udaipur', img: 'royal-wedding-photo', feat: ['Full Day Coverage', 'Second Shooter', 'Edited Gallery'], state: 'Rajasthan', shootStyle: 'Luxury', eventTypes: ['Wedding','Reception','Haldi','Mehendi'], tier: 'luxury', experience: 14, weddingsCovered: 1100, teamSize: 12, verified: true, portfolioCount: 1900, destinationAvailable: true, packageIncludes: ['Photography','Album','Drone Coverage'] },
+  { name: 'SnapWed Photography', cat: 'Wedding Photography', loc: 'Pune', img: 'snapwed-photo', feat: ['Candid Moments', 'Ceremony Coverage', 'Online Gallery'], state: 'Maharashtra', shootStyle: 'Candid', eventTypes: ['Wedding','Reception'], tier: 'budget', experience: 4, weddingsCovered: 180, teamSize: 3, verified: true, portfolioCount: 320, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+
+  // Wedding Videography (54–55)
+  { name: 'Vivid Motion Films', cat: 'Wedding Videography', loc: 'Mumbai', img: 'vivid-films', feat: ['4K Cinematic', 'Highlight Film', 'Full Ceremony'], state: 'Maharashtra', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception','Sangeet'], tier: 'luxury', experience: 12, weddingsCovered: 850, teamSize: 10, verified: true, portfolioCount: 1400, destinationAvailable: true, packageIncludes: ['Videography','Drone Coverage','Same Day Edit','Reel Creation'] },
+  { name: 'WedTape Creations', cat: 'Wedding Videography', loc: 'Hyderabad', img: 'wedtape-video', feat: ['Multi-Cam', 'Jib Shots', 'Color Graded'], state: 'Telangana', shootStyle: 'Documentary', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 7, weddingsCovered: 380, teamSize: 6, verified: true, portfolioCount: 600, destinationAvailable: false, packageIncludes: ['Videography','Same Day Edit'] },
+
+  // Cinematic Films (56–57)
+  { name: 'Filmare Cinematic Studio', cat: 'Cinematic Films', loc: 'Bangalore', img: 'filmare-cinema', feat: ['Feature Film', 'Script Narration', 'DI Grading'], state: 'Karnataka', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception','Engagement'], tier: 'luxury', experience: 15, weddingsCovered: 1300, teamSize: 14, verified: true, portfolioCount: 1800, destinationAvailable: true, packageIncludes: ['Videography','Drone Coverage','Same Day Edit','Reel Creation'] },
+  { name: 'Arthouse Wedding Cinema', cat: 'Cinematic Films', loc: 'Kolkata', img: 'arthouse-cinema', feat: ['Short Film Format', 'Voiceover', 'Montage'], state: 'West Bengal', shootStyle: 'Documentary', eventTypes: ['Wedding','Pre-Wedding'], tier: 'premium', experience: 8, weddingsCovered: 400, teamSize: 6, verified: true, portfolioCount: 700, destinationAvailable: true, packageIncludes: ['Videography','Reel Creation'] },
+
+  // Candid Photography (58–59)
+  { name: 'UnPosed Studios', cat: 'Candid Photography', loc: 'Delhi', img: 'unposed-candid', feat: ['Moment Capture', 'Emotion Focus', 'Story Telling'], state: 'Delhi', shootStyle: 'Candid', eventTypes: ['Wedding','Haldi','Mehendi','Sangeet'], tier: 'premium', experience: 9, weddingsCovered: 560, teamSize: 7, verified: true, portfolioCount: 950, destinationAvailable: true, packageIncludes: ['Photography','Album'] },
+  { name: 'Candid Tales India', cat: 'Candid Photography', loc: 'Goa', img: 'candid-tales', feat: ['Natural Light', 'Unscripted', 'Candid Portraits'], state: 'Goa', shootStyle: 'Candid', eventTypes: ['Wedding','Couple Shoot','Pre-Wedding'], tier: 'budget', experience: 4, weddingsCovered: 170, teamSize: 3, verified: false, portfolioCount: 280, destinationAvailable: true, packageIncludes: ['Photography'] },
+
+  // Traditional Photography (60–61)
+  { name: 'Poonam Classic Studio', cat: 'Traditional Photography', loc: 'Varanasi', img: 'classic-traditional', feat: ['Posed Portraits', 'Family Groups', 'Ritual Coverage'], state: 'Uttar Pradesh', shootStyle: 'Traditional', eventTypes: ['Wedding','Reception','Engagement','Haldi'], tier: 'budget', experience: 12, weddingsCovered: 900, teamSize: 4, verified: true, portfolioCount: 600, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+  { name: 'Shubh Vivah Photos', cat: 'Traditional Photography', loc: 'Ahmedabad', img: 'shubh-traditional', feat: ['Stage Setup Shots', 'Ceremony Focus', 'Printing Included'], state: 'Gujarat', shootStyle: 'Traditional', eventTypes: ['Wedding','Reception','Mehendi'], tier: 'budget', experience: 8, weddingsCovered: 550, teamSize: 3, verified: true, portfolioCount: 420, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+
+  // Traditional Videography (62–63)
+  { name: 'Classic Reel Videography', cat: 'Traditional Videography', loc: 'Lucknow', img: 'classic-video', feat: ['Full Ceremony Tape', 'DVD Delivery', 'Multi Angle'], state: 'Uttar Pradesh', shootStyle: 'Traditional', eventTypes: ['Wedding','Reception','Haldi','Mehendi'], tier: 'budget', experience: 10, weddingsCovered: 700, teamSize: 4, verified: true, portfolioCount: 350, destinationAvailable: false, packageIncludes: ['Videography'] },
+  { name: 'Mangalam Video Works', cat: 'Traditional Videography', loc: 'Jaipur', img: 'mangalam-video', feat: ['Song Mixing', 'Ritual Highlight', 'Family Interview'], state: 'Rajasthan', shootStyle: 'Traditional', eventTypes: ['Wedding','Reception'], tier: 'budget', experience: 6, weddingsCovered: 350, teamSize: 3, verified: false, portfolioCount: 260, destinationAvailable: false, packageIncludes: ['Videography'] },
+
+  // Live Streaming (64–65)
+  { name: 'StreamWed Live', cat: 'Live Streaming', loc: 'Mumbai', img: 'streamwed-live', feat: ['YouTube Live', 'Zoom Integration', 'Multi-Cam Stream'], state: 'Maharashtra', shootStyle: 'Modern', eventTypes: ['Wedding','Reception','Engagement'], tier: 'premium', experience: 5, weddingsCovered: 250, teamSize: 5, verified: true, portfolioCount: 200, destinationAvailable: true, packageIncludes: ['Videography'] },
+  { name: 'DigiBroadcast Weddings', cat: 'Live Streaming', loc: 'Bangalore', img: 'digibroadcast', feat: ['Facebook Live', 'Custom Overlay', '4K Stream'], state: 'Karnataka', shootStyle: 'Modern', eventTypes: ['Wedding','Reception'], tier: 'budget', experience: 3, weddingsCovered: 100, teamSize: 3, verified: true, portfolioCount: 130, destinationAvailable: false, packageIncludes: ['Videography'] },
+
+  // Reel Creation (66–67)
+  { name: 'InstaReels Studio', cat: 'Reel Creation', loc: 'Delhi', img: 'instareels-studio', feat: ['Instagram Reels', 'Trending Audio', 'Quick Delivery'], state: 'Delhi', shootStyle: 'Modern', eventTypes: ['Wedding','Sangeet','Haldi','Mehendi'], tier: 'premium', experience: 4, weddingsCovered: 200, teamSize: 4, verified: true, portfolioCount: 500, destinationAvailable: true, packageIncludes: ['Reel Creation','Videography'] },
+  { name: 'ViralWed Reels', cat: 'Reel Creation', loc: 'Chennai', img: 'viralwed-reels', feat: ['Transition Edits', 'Sync Beats', 'Social Optimized'], state: 'Tamil Nadu', shootStyle: 'Modern', eventTypes: ['Wedding','Sangeet','Couple Shoot'], tier: 'budget', experience: 2, weddingsCovered: 80, teamSize: 2, verified: false, portfolioCount: 180, destinationAvailable: false, packageIncludes: ['Reel Creation'] },
+
+  // Same Day Edit (68–69)
+  { name: 'Instant Cinema SDE', cat: 'Same Day Edit', loc: 'Mumbai', img: 'instant-sde', feat: ['Reception Premiere', '5 Min Film', 'On-Site Editing'], state: 'Maharashtra', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception'], tier: 'luxury', experience: 10, weddingsCovered: 600, teamSize: 8, verified: true, portfolioCount: 900, destinationAvailable: true, packageIncludes: ['Same Day Edit','Videography','Reel Creation'] },
+  { name: 'QuickCut Wedding Films', cat: 'Same Day Edit', loc: 'Delhi', img: 'quickcut-sde', feat: ['4 Hour Turnaround', 'Live Premiere', 'Background Score'], state: 'Delhi', shootStyle: 'Cinematic', eventTypes: ['Wedding','Reception'], tier: 'premium', experience: 7, weddingsCovered: 350, teamSize: 6, verified: true, portfolioCount: 550, destinationAvailable: true, packageIncludes: ['Same Day Edit','Videography'] },
+
+  // Couple Shoot (70–71)
+  { name: 'TwoHearts Photography', cat: 'Couple Shoot', loc: 'Goa', img: 'twohearts-couple', feat: ['Beach Couple Shoot', 'Golden Hour', 'Styled Outfits'], state: 'Goa', shootStyle: 'Destination', eventTypes: ['Couple Shoot','Pre-Wedding'], tier: 'premium', experience: 6, weddingsCovered: 300, teamSize: 4, verified: true, portfolioCount: 550, destinationAvailable: true, packageIncludes: ['Photography','Reel Creation'] },
+  { name: 'LoveFrame Studio', cat: 'Couple Shoot', loc: 'Manali', img: 'loveframe-couple', feat: ['Mountain Backdrop', 'Snow Shoot', 'Adventure Couple'], state: 'Himachal Pradesh', shootStyle: 'Destination', eventTypes: ['Couple Shoot','Pre-Wedding'], tier: 'premium', experience: 5, weddingsCovered: 200, teamSize: 4, verified: true, portfolioCount: 400, destinationAvailable: true, packageIncludes: ['Photography','Videography'] },
+
+  // Engagement Shoot (72–73)
+  { name: 'Ring & Shine Photography', cat: 'Engagement Shoot', loc: 'Mumbai', img: 'ring-engagement', feat: ['Ring Ceremony', 'Close-Up Details', 'Family Portraits'], state: 'Maharashtra', shootStyle: 'Candid', eventTypes: ['Engagement','Couple Shoot'], tier: 'premium', experience: 7, weddingsCovered: 400, teamSize: 5, verified: true, portfolioCount: 620, destinationAvailable: false, packageIncludes: ['Photography','Album'] },
+  { name: 'SayYes Studios', cat: 'Engagement Shoot', loc: 'Bangalore', img: 'sayyes-engagement', feat: ['Proposal Coverage', 'Surprise Setup', 'Video Highlights'], state: 'Karnataka', shootStyle: 'Candid', eventTypes: ['Engagement','Couple Shoot'], tier: 'budget', experience: 3, weddingsCovered: 120, teamSize: 3, verified: false, portfolioCount: 200, destinationAvailable: false, packageIncludes: ['Photography','Videography'] },
+
+  // Reception Coverage (74–75)
+  { name: 'GrandEntry Films', cat: 'Reception Coverage', loc: 'Hyderabad', img: 'grandentry-reception', feat: ['Entry Coverage', 'Stage Program', 'Guest Candids'], state: 'Telangana', shootStyle: 'Cinematic', eventTypes: ['Reception','Wedding'], tier: 'luxury', experience: 11, weddingsCovered: 750, teamSize: 9, verified: true, portfolioCount: 1100, destinationAvailable: true, packageIncludes: ['Photography','Videography','Drone Coverage'] },
+  { name: 'AfterGlow Reception Studio', cat: 'Reception Coverage', loc: 'Chennai', img: 'afterglow-reception', feat: ['Dance Floor Coverage', 'Toast Capture', 'Evening Light'], state: 'Tamil Nadu', shootStyle: 'Modern', eventTypes: ['Reception'], tier: 'premium', experience: 6, weddingsCovered: 280, teamSize: 4, verified: true, portfolioCount: 420, destinationAvailable: false, packageIncludes: ['Photography','Videography'] },
+
+  // Haldi Coverage (76–77)
+  { name: 'Haldi Moments Studio', cat: 'Haldi Coverage', loc: 'Jaipur', img: 'haldi-moments', feat: ['Color Splash Shots', 'Ritual Focus', 'Drone Topview'], state: 'Rajasthan', shootStyle: 'Candid', eventTypes: ['Haldi','Wedding'], tier: 'premium', experience: 5, weddingsCovered: 220, teamSize: 4, verified: true, portfolioCount: 380, destinationAvailable: false, packageIncludes: ['Photography','Drone Coverage'] },
+  { name: 'SunKissed Haldi Clicks', cat: 'Haldi Coverage', loc: 'Delhi', img: 'sunkissed-haldi', feat: ['Outdoor Haldi', 'Fun Candids', 'Yellow Theme'], state: 'Delhi', shootStyle: 'Candid', eventTypes: ['Haldi'], tier: 'budget', experience: 3, weddingsCovered: 100, teamSize: 2, verified: false, portfolioCount: 150, destinationAvailable: false, packageIncludes: ['Photography'] },
+
+  // Mehendi Coverage (78–79)
+  { name: 'Mehendi Magic Lens', cat: 'Mehendi Coverage', loc: 'Lucknow', img: 'mehendi-magic', feat: ['Close-Up Mehendi', 'Artist at Work', 'Detail Macro'], state: 'Uttar Pradesh', shootStyle: 'Artistic', eventTypes: ['Mehendi','Haldi'], tier: 'premium', experience: 6, weddingsCovered: 280, teamSize: 4, verified: true, portfolioCount: 450, destinationAvailable: false, packageIncludes: ['Photography','Reel Creation'] },
+  { name: 'Heena Frame Studio', cat: 'Mehendi Coverage', loc: 'Ahmedabad', img: 'heena-frame', feat: ['Bridal Mehendi Focus', 'Guest Fun', 'Decor Shots'], state: 'Gujarat', shootStyle: 'Candid', eventTypes: ['Mehendi'], tier: 'budget', experience: 3, weddingsCovered: 120, teamSize: 2, verified: false, portfolioCount: 170, destinationAvailable: false, packageIncludes: ['Photography'] },
+
+  // Sangeet Coverage (80–81)
+  { name: 'BeatDrop Sangeet Films', cat: 'Sangeet Coverage', loc: 'Mumbai', img: 'beatdrop-sangeet', feat: ['Dance Coverage', 'Performance Highlights', 'Music Sync Edit'], state: 'Maharashtra', shootStyle: 'Cinematic', eventTypes: ['Sangeet','Wedding'], tier: 'luxury', experience: 9, weddingsCovered: 500, teamSize: 8, verified: true, portfolioCount: 850, destinationAvailable: true, packageIncludes: ['Videography','Reel Creation','Photography'] },
+  { name: 'NachLe Sangeet Studio', cat: 'Sangeet Coverage', loc: 'Delhi', img: 'nachle-sangeet', feat: ['Stage Coverage', 'Slow Motion', 'Reel Package'], state: 'Delhi', shootStyle: 'Modern', eventTypes: ['Sangeet'], tier: 'premium', experience: 5, weddingsCovered: 200, teamSize: 4, verified: true, portfolioCount: 340, destinationAvailable: false, packageIncludes: ['Videography','Reel Creation'] },
 ];
 
+// ── Price helpers ────────────────────────────────────────────────────────
+function tierPrice(tier) {
+  switch (tier) {
+    case 'luxury':  return 100000 + Math.floor(Math.random() * 400001);  // 100 000 – 500 000
+    case 'premium': return 40000  + Math.floor(Math.random() * 110001);  // 40 000  – 150 000
+    case 'budget':  return 10000  + Math.floor(Math.random() * 40001);   // 10 000  – 50 000
+    default:        return 25000;
+  }
+}
+
+// ── Build final array ───────────────────────────────────────────────────
 export const photographers = photoData.map((p, i) => ({
   id: `p${i + 1}`,
   name: p.name,
   category: p.cat,
-  price: 10000 + Math.floor(Math.random() * 120000),
+  price: tierPrice(p.tier),
   rating: +(4.2 + Math.random() * 0.7).toFixed(1),
   reviews: 80 + Math.floor(Math.random() * 550),
   location: p.loc,
   image: sImg(p.img, i),
   features: p.feat,
   description: `${p.name} — professional ${p.cat.toLowerCase()} services for weddings and events in ${p.loc}.`,
+  state: p.state,
+  shootStyle: p.shootStyle,
+  eventTypes: p.eventTypes,
+  tier: p.tier,
+  experience: p.experience,
+  weddingsCovered: p.weddingsCovered,
+  teamSize: p.teamSize,
+  verified: p.verified,
+  portfolioCount: p.portfolioCount,
+  destinationAvailable: p.destinationAvailable,
+  packageIncludes: p.packageIncludes,
+  badge: badges[i % badges.length],
 }));
 
-export const photographyCategories = ['All', 'Photography', 'Videography', 'Drone', 'Pre-Wedding', 'Album'];
+// ── Filter / category exports ───────────────────────────────────────────
+export const photographyCategories = ['All','Photography','Videography','Drone','Pre-Wedding','Album','Wedding Photography','Wedding Videography','Cinematic Films','Candid Photography','Traditional Photography','Traditional Videography','Live Streaming','Reel Creation','Same Day Edit','Couple Shoot','Engagement Shoot','Reception Coverage','Haldi Coverage','Mehendi Coverage','Sangeet Coverage'];
+
+export const photographyShootStyles = ['All','Candid','Traditional','Cinematic','Documentary','Editorial','Luxury','Destination','Vintage','Modern','Artistic'];
+
+export const photographyEventTypes = ['All','Wedding','Reception','Engagement','Haldi','Mehendi','Sangeet','Pre-Wedding','Couple Shoot'];
+
+export const photographyBudgetRanges = [
+  { label: 'All', min: 0, max: Infinity },
+  { label: 'Under ₹25,000', min: 0, max: 25000 },
+  { label: '₹25K–₹50K', min: 25000, max: 50000 },
+  { label: '₹50K–₹1 Lakh', min: 50000, max: 100000 },
+  { label: '₹1L–₹2 Lakhs', min: 100000, max: 200000 },
+  { label: '₹2L–₹5 Lakhs', min: 200000, max: 500000 },
+  { label: '₹5 Lakhs+', min: 500000, max: Infinity },
+];
+
+export const photographyQuickTabs = ['All','Trending','Top Rated','Luxury','Budget','Most Booked','Destination Experts'];

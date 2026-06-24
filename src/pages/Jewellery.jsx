@@ -1,10 +1,18 @@
 import { useState, useMemo, useEffect } from 'react';
-import { jewelleryProducts as staticJewellery, jewelleryCategories as staticJewelleryCategories, jewelleryTypes as staticJewelleryTypes, goldPrices } from '../data/jewellery';
-import { Star, TrendingUp, TrendingDown, ShoppingBag, Heart, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  jewelleryProducts as staticJewellery,
+  jewelleryCategories as staticJewelleryCategories,
+  jewelleryTypes as staticJewelleryTypes,
+  jewelleryGroups as staticJewelleryGroups,
+  jewelleryBrands as staticJewelleryBrands,
+  jewelleryGenders as staticJewelleryGenders,
+  goldPrices,
+} from '../data/jewellery';
+import { Star, TrendingUp, TrendingDown, ShoppingBag, Heart, Calendar, ChevronLeft, ChevronRight, Filter, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 
-// Generate past 60 days of gold price data ending today
+// Generate past 60 days of gold price data
 function seededRand(seed) {
   const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
@@ -33,39 +41,50 @@ function generateGoldHistory(basePrice = 9600) {
   return data;
 }
 
-const goldHistory = generateGoldHistory();
-
 const ITEMS_PER_PAGE = 12;
 
+// Type tab labels with emoji
+const typeLabels = {
+  'All': '✨ All', 'gold': '🥇 Gold', 'diamond': '💎 Diamond', 'kundan': '👑 Kundan',
+  'polki': '🔶 Polki', 'temple': '🛕 Temple', 'pearl': '🫧 Pearl', 'imitation': '✨ Imitation', 'rental': '🔄 Rental',
+};
+
 export default function Jewellery() {
-  const [activeCategory, setActiveCategory] = useState('All');
+  // Filter states
   const [activeType, setActiveType] = useState('All');
+  const [activeGroup, setActiveGroup] = useState('All');
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeBrand, setActiveBrand] = useState('All');
+  const [activeGender, setActiveGender] = useState('All');
+  const [sortBy, setSortBy] = useState('popular');
   const [currentPage, setCurrentPage] = useState(1);
-  const [chartView, setChartView] = useState('week'); // 'week' or 'month'
+  const [showFilters, setShowFilters] = useState(false);
+
+  // Gold price states
+  const [chartView, setChartView] = useState('week');
   const [selectedIdx, setSelectedIdx] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const { addItem } = useCart();
   const { toggleWishlist, isWishlisted } = useWishlist();
   const [gold, setGold] = useState(goldPrices.today);
-  const [liveSource, setLiveSource] = useState(null);
+
+  // Data states
   const [jewelleryProducts, setJewelleryProducts] = useState(staticJewellery);
   const [jewelleryCategories, setJewelleryCategories] = useState(staticJewelleryCategories);
   const [jewelleryTypes, setJewelleryTypes] = useState(staticJewelleryTypes);
+  const [jewelleryGroups, setJewelleryGroups] = useState(staticJewelleryGroups);
+  const [jewelleryBrands, setJewelleryBrands] = useState(staticJewelleryBrands);
+  const [jewelleryGenders, setJewelleryGenders] = useState(staticJewelleryGenders);
 
-  // Fetch live gold rates from backend (using Vite proxy)
+  // Fetch live gold rates
   useEffect(() => {
     fetch('/api/gold-rates')
       .then(r => r.json())
-      .then(data => {
-        if (data.success && data.today) {
-          setGold(data.today);
-          setLiveSource(data.source || 'API');
-        }
-      })
-      .catch(() => { /* fallback to static data */ });
+      .then(data => { if (data.success && data.today) setGold(data.today); })
+      .catch(() => {});
   }, []);
 
-  // Fetch jewellery data from API
+  // Fetch jewellery from API
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -87,19 +106,43 @@ export default function Jewellery() {
     fetchData();
   }, []);
 
-  const goldHistory = useMemo(() => generateGoldHistory(gold.price24k), [gold.price24k]);
-  const todayData = goldHistory[goldHistory.length - 1];
-  const yesterdayData = goldHistory[goldHistory.length - 2];
-  const isUp = todayData.price > yesterdayData.price;
-  const change = todayData.price - yesterdayData.price;
-  const changePct = ((change / yesterdayData.price) * 100).toFixed(2);
-
   // Reset page when filters change
-  useEffect(() => { setCurrentPage(1); }, [activeCategory, activeType]);
+  useEffect(() => { setCurrentPage(1); }, [activeType, activeGroup, activeCategory, activeBrand, activeGender, sortBy]);
 
+  // Reset category when group changes
+  useEffect(() => { setActiveCategory('All'); }, [activeGroup]);
+
+  // Dynamic categories based on selected group
+  const filteredCategories = useMemo(() => {
+    if (activeGroup === 'All') return jewelleryCategories;
+    const cats = new Set();
+    jewelleryProducts.forEach(p => { if (p.group === activeGroup) cats.add(p.category); });
+    return ['All', ...Array.from(cats).sort()];
+  }, [activeGroup, jewelleryProducts, jewelleryCategories]);
+
+  // Dynamic brands based on current filters
+  const filteredBrands = useMemo(() => {
+    let source = jewelleryProducts;
+    if (activeType !== 'All') source = source.filter(p => p.type === activeType);
+    if (activeGroup !== 'All') source = source.filter(p => p.group === activeGroup);
+    const brandSet = new Set();
+    source.forEach(p => { if (p.brand) brandSet.add(p.brand); });
+    return ['All', ...Array.from(brandSet).sort()];
+  }, [activeType, activeGroup, jewelleryProducts]);
+
+  // Filter products
   let filtered = jewelleryProducts;
-  if (activeCategory !== 'All') filtered = filtered.filter(p => p.category === activeCategory);
   if (activeType !== 'All') filtered = filtered.filter(p => p.type === activeType);
+  if (activeGroup !== 'All') filtered = filtered.filter(p => p.group === activeGroup);
+  if (activeCategory !== 'All') filtered = filtered.filter(p => p.category === activeCategory);
+  if (activeBrand !== 'All') filtered = filtered.filter(p => p.brand === activeBrand);
+  if (activeGender !== 'All') filtered = filtered.filter(p => p.gender === activeGender);
+
+  // Sort
+  if (sortBy === 'price-low') filtered = [...filtered].sort((a, b) => a.price - b.price);
+  else if (sortBy === 'price-high') filtered = [...filtered].sort((a, b) => b.price - a.price);
+  else if (sortBy === 'rating') filtered = [...filtered].sort((a, b) => b.rating - a.rating);
+  else filtered = [...filtered].sort((a, b) => b.reviews - a.reviews);
 
   // Pagination
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
@@ -120,33 +163,43 @@ export default function Jewellery() {
     return pages;
   };
 
+  // Gold chart data
+  const goldHistory = useMemo(() => generateGoldHistory(gold.price24k), [gold.price24k]);
+  const todayData = goldHistory[goldHistory.length - 1];
+  const yesterdayData = goldHistory[goldHistory.length - 2];
+  const isUp = todayData.price > yesterdayData.price;
+  const change = todayData.price - yesterdayData.price;
+  const changePct = ((change / yesterdayData.price) * 100).toFixed(2);
+
   const chartData = useMemo(() => {
     if (chartView === 'week') return goldHistory.slice(-7);
-    return goldHistory; // full 60 days
-  }, [chartView]);
+    return goldHistory;
+  }, [chartView, goldHistory]);
 
   const minPrice = Math.min(...chartData.map(d => d.price));
   const maxPrice = Math.max(...chartData.map(d => d.price));
   const priceRange = maxPrice - minPrice || 1;
-
   const selectedDayData = selectedIdx !== null ? chartData[selectedIdx] : null;
 
-  // Calendar months covered
-  const today = new Date();
-  const calMonth1 = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-  const calMonth2 = new Date(today.getFullYear(), today.getMonth(), 1);
-  const dayNames = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  // Active filter count
+  const activeFilterCount = [activeGroup, activeCategory, activeBrand, activeGender].filter(f => f !== 'All').length;
+
+  const clearAllFilters = () => {
+    setActiveType('All'); setActiveGroup('All'); setActiveCategory('All');
+    setActiveBrand('All'); setActiveGender('All'); setSortBy('popular');
+  };
 
   return (
     <div>
       <div className="page-header">
         <div className="container">
           <div className="breadcrumb"><a href="/">Home</a> / <span>Jewellery & Gold</span></div>
-          <h1>💍 Jewellery & Gold</h1>
-          <p>Browse exquisite wedding jewellery — from pure gold sets to designer imitation pieces.</p>
+          <h1>💍 Wedding Jewellery</h1>
+          <p>Browse exquisite wedding jewellery — from pure gold sets to designer pieces, rental collections, and more.</p>
         </div>
       </div>
       <div className="container" style={{ paddingBottom: '80px' }}>
+
         {/* Gold Price Widget */}
         <div className="gold-widget" style={{ marginBottom: '32px' }}>
           <div style={{ position: 'relative', zIndex: 1 }}>
@@ -163,183 +216,154 @@ export default function Jewellery() {
                   {isUp ? '+' : ''}{change} ({changePct}%)
                 </div>
               </div>
-
-              {/* Right: karat prices + calendar button */}
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', gap: '24px' }}>
                   <div><div style={{ fontSize: '0.7rem', opacity: 0.6 }}>24K</div><div style={{ fontSize: '1rem', fontWeight: 700 }}>₹{gold.price24k.toLocaleString()}/g</div></div>
                   <div><div style={{ fontSize: '0.7rem', opacity: 0.6 }}>22K</div><div style={{ fontSize: '1rem', fontWeight: 700 }}>₹{gold.price22k.toLocaleString()}/g</div></div>
                   <div><div style={{ fontSize: '0.7rem', opacity: 0.6 }}>18K</div><div style={{ fontSize: '1rem', fontWeight: 700 }}>₹{gold.price18k.toLocaleString()}/g</div></div>
                 </div>
-                <button
-                  className="gold-cal-btn"
-                  onClick={() => setShowCalendar(!showCalendar)}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: '6px',
-                    padding: '8px 16px', borderRadius: '8px',
-                    background: showCalendar ? 'var(--accent)' : 'rgba(212,168,83,0.2)',
-                    color: showCalendar ? '#1a0a10' : 'var(--accent)',
-                    border: '1px solid var(--accent)',
-                    fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer',
-                    transition: 'all 0.2s',
-                  }}
-                >
+                <button className="gold-cal-btn" onClick={() => setShowCalendar(!showCalendar)}
+                  style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '8px', background: showCalendar ? 'var(--accent)' : 'rgba(212,168,83,0.2)', color: showCalendar ? '#1a0a10' : 'var(--accent)', border: '1px solid var(--accent)', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', transition: 'all 0.2s' }}>
                   <Calendar size={16} /> {showCalendar ? 'Hide' : 'Pick Date'}
                 </button>
               </div>
             </div>
 
-            {/* Calendar - past 2 months */}
-            {showCalendar && (
-              <div className="gold-calendar-popup" style={{
-                marginTop: '16px', padding: '20px',
-                background: 'linear-gradient(135deg, #2d1f0e, #1a1210)',
-                border: '1px solid rgba(212,168,83,0.3)',
-                borderRadius: 'var(--radius)', boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
-              }}>
-                <h4 style={{ fontFamily: 'var(--font-heading)', marginBottom: '12px', fontSize: '0.95rem', color: '#F0D48A' }}>📅 Pick a date (past 60 days)</h4>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  {goldHistory.map((d, idx) => (
-                    <button key={idx}
-                      onClick={() => { setSelectedIdx(idx); setShowCalendar(false); setChartView('month'); }}
-                      style={{
-                        padding: '6px 10px', borderRadius: '6px', border: 'none', cursor: 'pointer',
-                        fontSize: '0.7rem', fontWeight: selectedIdx === idx ? 700 : 500,
-                        background: selectedIdx === idx ? 'var(--accent)' : d.isToday ? 'rgba(212,168,83,0.25)' : 'rgba(212,168,83,0.08)',
-                        color: selectedIdx === idx ? '#1a0a10' : '#e8d5a8',
-                        transition: 'all 0.15s',
-                      }}
-                      title={`\u20b9${d.price}/g`}
-                    >{d.date}{d.isToday ? ' •' : ''}</button>
+            {/* Gold Chart */}
+            <div style={{ marginTop: '24px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>Price Trend</span>
+                <div style={{ display: 'flex', gap: '4px' }}>
+                  {['week', 'month'].map(v => (
+                    <button key={v} onClick={() => { setChartView(v); setSelectedIdx(null); }}
+                      style={{ padding: '4px 12px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 600, border: 'none', background: chartView === v ? 'var(--accent)' : 'rgba(212,168,83,0.15)', color: chartView === v ? '#1a0a10' : 'var(--accent)', cursor: 'pointer' }}>
+                      {v === 'week' ? '7D' : '60D'}
+                    </button>
                   ))}
                 </div>
-                {selectedIdx !== null && (
-                  <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '8px', background: 'rgba(212,168,83,0.12)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ color: '#F0D48A', fontWeight: 600, fontSize: '0.85rem' }}>{goldHistory[selectedIdx].date}: \u20b9{goldHistory[selectedIdx].price}/g</span>
-                    <button onClick={() => setSelectedIdx(null)} style={{ background: 'none', border: 'none', color: 'var(--accent)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}>✕ Clear</button>
-                  </div>
-                )}
               </div>
-            )}
-
-            {/* Chart view toggle */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '16px', marginBottom: '8px' }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, opacity: 0.7 }}>📊 Price History:</span>
-              <div className="chart-toggle">
-                <button className={chartView === 'week' ? 'active' : ''} onClick={() => { setChartView('week'); setSelectedIdx(null); }}>7 Days</button>
-                <button className={chartView === 'month' ? 'active' : ''} onClick={() => { setChartView('month'); setSelectedIdx(null); }}>2 Months</button>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: chartView === 'month' ? '2px' : '8px', height: '100px' }}>
+                {chartData.map((d, i) => {
+                  const normalized = (d.price - minPrice) / priceRange;
+                  const barHeight = 20 + normalized * 75;
+                  const isSelected = selectedIdx === i;
+                  return (
+                    <div key={i} onClick={() => setSelectedIdx(isSelected ? null : i)}
+                      style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
+                      <div style={{
+                        width: '100%', background: d.isToday ? 'linear-gradient(180deg, var(--accent), rgba(212,168,83,0.4))'
+                          : `linear-gradient(180deg, rgba(212,168,83,${0.4 + normalized * 0.5}), rgba(212,168,83,${0.15 + normalized * 0.3}))`,
+                        borderRadius: '4px 4px 0 0', height: `${barHeight}%`, transition: 'height 0.4s ease',
+                        boxShadow: isSelected ? '0 0 12px rgba(212,168,83,0.6)' : 'none',
+                        border: isSelected ? '1px solid var(--accent)' : 'none',
+                      }} />
+                      <span style={{ fontSize: chartView === 'month' ? '0.55rem' : '0.65rem', opacity: isSelected ? 1 : 0.5, fontWeight: isSelected ? 700 : 400, color: isSelected ? 'var(--accent)' : 'inherit', whiteSpace: 'nowrap' }}>
+                        {chartView === 'month' ? (i % 10 === 0 ? d.date : '') : d.date}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
-            </div>
-
-            {/* Clicked bar info */}
-            {selectedDayData && (
-              <div style={{
-                marginTop: '12px', padding: '10px 16px', borderRadius: '8px',
-                background: 'rgba(212,168,83,0.12)', border: '1px solid rgba(212,168,83,0.25)',
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center'
-              }}>
-                <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent-light)' }}>
-                  📌 {selectedDayData.date}
-                </span>
-                <span style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--accent)' }}>
-                  ₹{selectedDayData.price}/g (22K)
-                </span>
-              </div>
-            )}
-
-            {/* Chart */}
-            <div className="gold-chart" style={{ height: chartView === 'month' ? '140px' : '120px' }}>
-              {chartData.map((d, i) => {
-                // Ensure bars are always visible: min 20%, max 100%
-                const normalized = (d.price - minPrice) / priceRange;
-                const barHeight = 20 + normalized * 80;
-                const isSelected = selectedIdx === i;
-                return (
-                  <div
-                    key={i}
-                    className="gold-chart-bar"
-                    onClick={() => setSelectedIdx(i)}
-                    style={{ cursor: 'pointer' }}
-                    title={`${d.date}: ₹${d.price}/g`}
-                  >
-                    <div className="gold-chart-tooltip">₹{d.price}/g</div>
-                    <div style={{
-                      width: '100%',
-                      background: isSelected
-                        ? 'linear-gradient(180deg, #F0D48A, #D4A853)'
-                        : `linear-gradient(180deg, rgba(212,168,83,${0.4 + normalized * 0.5}), rgba(212,168,83,${0.15 + normalized * 0.3}))`,
-                      borderRadius: '4px 4px 0 0',
-                      height: `${barHeight}%`,
-                      transition: 'height 0.4s ease, background 0.2s',
-                      boxShadow: isSelected ? '0 0 12px rgba(212,168,83,0.6)' : 'none',
-                      border: isSelected ? '1px solid var(--accent)' : 'none',
-                    }} />
-                    <span style={{
-                      fontSize: chartView === 'month' ? '0.55rem' : '0.65rem',
-                      opacity: isSelected ? 1 : 0.5,
-                      fontWeight: isSelected ? 700 : 400,
-                      color: isSelected ? 'var(--accent)' : 'inherit',
-                      whiteSpace: 'nowrap',
-                    }}>
-                      {chartView === 'month' ? (i % 10 === 0 ? d.date : '') : d.date}
-                    </span>
-                  </div>
-                );
-              })}
             </div>
           </div>
         </div>
 
         {/* Type Tabs */}
-        <div className="tabs">
+        <div className="tabs" style={{ marginBottom: '16px' }}>
           {jewelleryTypes.map(t => (
-            <button key={t} className={`tab ${activeType === t ? 'active' : ''}`} onClick={() => setActiveType(t)}>
-              {t === 'All' ? 'All' : t === 'gold' ? '🥇 Gold' : t === 'imitation' ? '✨ Imitation' : '🔄 Rental'}
+            <button key={t} className={`tab ${activeType === t ? 'active' : ''}`}
+              onClick={() => setActiveType(t)} style={{ whiteSpace: 'nowrap' }}>
+              {typeLabels[t] || t}
             </button>
           ))}
         </div>
 
-        {/* Filters row: Category dropdown + Sort */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <label style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Category:</label>
-            <select
-              value={activeCategory}
-              onChange={e => setActiveCategory(e.target.value)}
-              style={{
-                padding: '8px 16px', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 600,
-                border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
-                fontFamily: 'var(--font-body)', cursor: 'pointer', minWidth: '180px',
-                borderColor: activeCategory !== 'All' ? 'var(--primary)' : 'var(--border)',
-              }}
-            >
-              {jewelleryCategories.map(cat => (
-                <option key={cat} value={cat}>{cat === 'All' ? 'All Categories' : cat}</option>
-              ))}
-            </select>
-            {activeCategory !== 'All' && (
-              <button onClick={() => setActiveCategory('All')} style={{
-                padding: '5px 12px', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600,
-                border: '1px solid var(--primary)', background: 'transparent', color: 'var(--primary)',
-                cursor: 'pointer', transition: 'all 0.2s ease',
-              }}>✕ Clear</button>
+        {/* Filter Bar: Group + Brand + Gender + Sort */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            {/* Group dropdown */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <label style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Collection:</label>
+              <select value={activeGroup} onChange={e => setActiveGroup(e.target.value)}
+                style={{ padding: '7px 14px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', fontFamily: 'var(--font-body)', cursor: 'pointer', minWidth: '160px', borderColor: activeGroup !== 'All' ? 'var(--primary)' : 'var(--border)' }}>
+                {jewelleryGroups.map(g => <option key={g} value={g}>{g === 'All' ? 'All Collections' : g}</option>)}
+              </select>
+            </div>
+
+            {/* Category dropdown */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <label style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Category:</label>
+              <select value={activeCategory} onChange={e => setActiveCategory(e.target.value)}
+                style={{ padding: '7px 14px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', fontFamily: 'var(--font-body)', cursor: 'pointer', minWidth: '160px', borderColor: activeCategory !== 'All' ? 'var(--primary)' : 'var(--border)' }}>
+                {filteredCategories.map(c => <option key={c} value={c}>{c === 'All' ? 'All Categories' : c}</option>)}
+              </select>
+            </div>
+
+            {/* More filters toggle */}
+            <button onClick={() => setShowFilters(!showFilters)}
+              style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '7px 14px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid var(--border)', background: showFilters ? 'var(--primary)' : 'var(--surface)', color: showFilters ? 'white' : 'var(--text)', cursor: 'pointer', transition: 'all 0.2s' }}>
+              <Filter size={14} /> Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
+            </button>
+          </div>
+
+          {/* Sort */}
+          <select value={sortBy} onChange={e => setSortBy(e.target.value)}
+            style={{ padding: '7px 14px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', fontFamily: 'var(--font-body)', fontSize: '0.82rem', cursor: 'pointer' }}>
+            <option value="popular">Most Popular</option>
+            <option value="rating">Highest Rated</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+
+        {/* Expandable filter panel */}
+        {showFilters && (
+          <div style={{ display: 'flex', gap: '12px', padding: '16px', background: 'var(--bg-alt)', borderRadius: '12px', marginBottom: '16px', flexWrap: 'wrap', alignItems: 'center', border: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Brand:</label>
+              <select value={activeBrand} onChange={e => setActiveBrand(e.target.value)}
+                style={{ padding: '6px 12px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', fontFamily: 'var(--font-body)', cursor: 'pointer', minWidth: '150px', borderColor: activeBrand !== 'All' ? 'var(--primary)' : 'var(--border)' }}>
+                {filteredBrands.map(b => <option key={b} value={b}>{b === 'All' ? 'All Brands' : b}</option>)}
+              </select>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>For:</label>
+              <select value={activeGender} onChange={e => setActiveGender(e.target.value)}
+                style={{ padding: '6px 12px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', fontFamily: 'var(--font-body)', cursor: 'pointer', minWidth: '120px', borderColor: activeGender !== 'All' ? 'var(--primary)' : 'var(--border)' }}>
+                {jewelleryGenders.map(g => <option key={g} value={g}>{g === 'All' ? 'Everyone' : g}</option>)}
+              </select>
+            </div>
+            {activeFilterCount > 0 && (
+              <button onClick={clearAllFilters}
+                style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 12px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600, border: '1px solid var(--primary)', background: 'transparent', color: 'var(--primary)', cursor: 'pointer' }}>
+                <X size={13} /> Clear All
+              </button>
             )}
           </div>
+        )}
+
+        {/* Count + active filters */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '8px' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+            {filtered.length} items found
+            {totalPages > 1 && <span style={{ fontSize: '0.85rem', marginLeft: '8px' }}>(Page {currentPage} of {totalPages})</span>}
+          </p>
+          {/* Active filter pills */}
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            {activeType !== 'All' && <span style={{ padding: '3px 10px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 600, background: 'var(--bg-alt)', color: 'var(--primary)', border: '1px solid var(--primary)' }}>{typeLabels[activeType] || activeType}</span>}
+            {activeGroup !== 'All' && <span style={{ padding: '3px 10px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 600, background: 'var(--bg-alt)', color: 'var(--primary)', border: '1px solid var(--primary)' }}>{activeGroup}</span>}
+            {activeCategory !== 'All' && <span style={{ padding: '3px 10px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 600, background: 'var(--bg-alt)', color: 'var(--primary)', border: '1px solid var(--primary)' }}>{activeCategory}</span>}
+            {activeBrand !== 'All' && <span style={{ padding: '3px 10px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 600, background: 'var(--bg-alt)', color: 'var(--primary)', border: '1px solid var(--primary)' }}>{activeBrand}</span>}
+            {activeGender !== 'All' && <span style={{ padding: '3px 10px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 600, background: 'var(--bg-alt)', color: 'var(--primary)', border: '1px solid var(--primary)' }}>{activeGender}</span>}
+          </div>
         </div>
-        <p style={{ color: 'var(--text-muted)', marginBottom: '20px', fontSize: '0.9rem' }}>
-          {filtered.length} items found
-          {totalPages > 1 && <span style={{ fontSize: '0.85rem', marginLeft: '8px' }}>(Page {currentPage} of {totalPages})</span>}
-        </p>
 
-
+        {/* Product Grid */}
         <div className="grid-3">
           {paginatedItems.map(item => (
             <div key={item.id} className="card product-card animate-in">
               <div className="product-img-wrap">
-                <div className="product-img" style={{
-                  overflow: 'hidden', background: 'linear-gradient(135deg, #1a0a10, #2d0f1a)',
-                  aspectRatio: '4/3'
-                }}>
+                <div className="product-img" style={{ overflow: 'hidden', background: 'linear-gradient(135deg, #1a0a10, #2d0f1a)', aspectRatio: '4/3' }}>
                   {item.image && item.image.startsWith('http') ? (
                     <img src={item.image} alt={item.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
@@ -351,11 +375,22 @@ export default function Jewellery() {
                   <Heart size={18} fill={isWishlisted(item.id) ? 'var(--error)' : 'none'} />
                 </button>
                 {item.badge && <span className={`badge-tag badge-${item.badge}`}>{item.badge}</span>}
+                {item.forRental && <span style={{ position: 'absolute', top: '8px', left: '8px', padding: '2px 8px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 700, background: 'var(--primary)', color: 'white', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Rental</span>}
               </div>
               <div className="product-info">
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>{item.category} • {item.type}</p>
-                <h3 className="product-name">{item.name}</h3>
-                {item.weight !== 'N/A' && <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{item.weight} • {item.karat}</p>}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '8px' }}>
+                  <div style={{ flex: 1 }}>
+                    <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                      {item.category} • {item.gender}
+                    </p>
+                    <h3 className="product-name">{item.name}</h3>
+                  </div>
+                </div>
+                <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  {item.brand}
+                  {item.weight !== 'N/A' && <> • {item.weight} • {item.karat}</>}
+                  {item.metal !== 'N/A' && item.weight === 'N/A' && <> • {item.metal}</>}
+                </p>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '6px' }}>
                   <span className="product-price">₹{item.price.toLocaleString()}</span>
                   <span className="product-original-price">₹{item.originalPrice.toLocaleString()}</span>
@@ -367,12 +402,22 @@ export default function Jewellery() {
                 </div>
                 <button className="btn btn-primary btn-sm" style={{ width: '100%', marginTop: '12px', justifyContent: 'center' }}
                   onClick={() => addItem(item)}>
-                  <ShoppingBag size={16} /> {item.type === 'rental' ? 'Rent Now' : 'Add to Cart'}
+                  <ShoppingBag size={16} /> {item.forRental ? 'Rent Now' : 'Add to Cart'}
                 </button>
               </div>
             </div>
           ))}
         </div>
+
+        {/* Empty state */}
+        {paginatedItems.length === 0 && (
+          <div style={{ textAlign: 'center', padding: '60px 20px' }}>
+            <p style={{ fontSize: '3rem', marginBottom: '12px' }}>💍</p>
+            <h3 style={{ fontFamily: 'var(--font-heading)', marginBottom: '8px' }}>No items found</h3>
+            <p style={{ color: 'var(--text-muted)', marginBottom: '16px' }}>Try adjusting your filters to see more jewellery.</p>
+            <button onClick={clearAllFilters} className="btn btn-primary btn-sm">Clear All Filters</button>
+          </div>
+        )}
 
         {/* Pagination */}
         {totalPages > 1 && (
