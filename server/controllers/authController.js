@@ -1,7 +1,45 @@
 import nodemailer from 'nodemailer';
+import { query } from '../config/db.js';
 
-// Store OTPs in memory (in production, use Redis or DB)
-const otpStore = new Map();
+// OTPs live in the database, not in memory: on Vercel each request can run in a
+// fresh serverless instance, so an in-memory Map would lose the code between
+// "send" and "verify".
+let otpTableReady = null;
+function ensureOtpTable() {
+  otpTableReady ||= query(`CREATE TABLE IF NOT EXISTS otps (
+    email VARCHAR(300) PRIMARY KEY,
+    otp VARCHAR(10) NOT NULL,
+    name VARCHAR(200),
+    expires_at TIMESTAMP NOT NULL
+  )`).catch((err) => { otpTableReady = null; throw err; });
+  return otpTableReady;
+}
+
+const otpStore = {
+  async set(email, { otp, expiresAt, name }) {
+    await ensureOtpTable();
+    await query(
+      `INSERT INTO otps (email, otp, name, expires_at) VALUES ($1, $2, $3, to_timestamp($4 / 1000.0))
+       ON CONFLICT (email) DO UPDATE SET otp = EXCLUDED.otp, name = EXCLUDED.name, expires_at = EXCLUDED.expires_at`,
+      [email, otp, name || null, expiresAt],
+    );
+  },
+  async get(email) {
+    await ensureOtpTable();
+    const { rows } = await query(
+      'SELECT otp, name, (EXTRACT(EPOCH FROM expires_at) * 1000)::bigint AS expires_at FROM otps WHERE email = $1',
+      [email],
+    );
+    return rows[0] ? { otp: rows[0].otp, name: rows[0].name, expiresAt: Number(rows[0].expires_at) } : null;
+  },
+  async delete(email) {
+    await ensureOtpTable();
+    await query('DELETE FROM otps WHERE email = $1', [email]);
+  },
+};
+
+const smtpConfigured = () => Boolean(process.env.SMTP_USERNAME && process.env.SMTP_PASSWORD);
+const SMTP_MISSING = 'Email sign-up is not available right now. Please use "Try Demo Account" to explore Vivaha.';
 
 // Lazy-initialized SMTP transporter (env vars aren't available at import time
 // because ES module imports are hoisted above dotenv.config())
@@ -34,11 +72,11 @@ function generateOtp() {
 export const sendOtp = async (req, res) => {
   const { email, name } = req.body;
   if (!email) return res.status(400).json({ success: false, error: 'Email is required.' });
+  if (!smtpConfigured()) return res.status(503).json({ success: false, error: SMTP_MISSING });
 
   const otp = generateOtp();
-  otpStore.set(email, { otp, expiresAt: Date.now() + 10 * 60 * 1000, name });
-
   try {
+    await otpStore.set(email, { otp, expiresAt: Date.now() + 10 * 60 * 1000, name });
     await getTransporter().sendMail({
       from: `"Vivaha Wedding Platform" <${process.env.SMTP_USERNAME}>`,
       to: email,
@@ -73,19 +111,25 @@ export const sendOtp = async (req, res) => {
 };
 
 // ──── Verify OTP ────
-export const verifyOtp = (req, res) => {
+export const verifyOtp = async (req, res) => {
   const { email, otp } = req.body;
   if (!email || !otp) return res.status(400).json({ success: false, error: 'Email and OTP are required.' });
 
-  const stored = otpStore.get(email);
+  let stored;
+  try {
+    stored = await otpStore.get(email);
+  } catch (err) {
+    console.error('OTP lookup failed:', err.message);
+    return res.status(500).json({ success: false, error: 'Could not verify the code. Please try again.' });
+  }
   if (!stored) return res.status(400).json({ success: false, error: 'No OTP found. Please request a new one.' });
   if (Date.now() > stored.expiresAt) {
-    otpStore.delete(email);
+    await otpStore.delete(email).catch(() => {});
     return res.status(400).json({ success: false, error: 'OTP expired. Please request a new one.' });
   }
   if (stored.otp !== otp) return res.status(400).json({ success: false, error: 'Invalid OTP. Please try again.' });
 
-  otpStore.delete(email);
+  await otpStore.delete(email).catch(() => {});
   console.log(`✅ OTP verified for ${email}`);
   res.json({ success: true, message: 'Email verified successfully.' });
 };
@@ -94,11 +138,11 @@ export const verifyOtp = (req, res) => {
 export const resendOtp = async (req, res) => {
   const { email, name } = req.body;
   if (!email) return res.status(400).json({ success: false, error: 'Email is required.' });
+  if (!smtpConfigured()) return res.status(503).json({ success: false, error: SMTP_MISSING });
 
   const otp = generateOtp();
-  otpStore.set(email, { otp, expiresAt: Date.now() + 10 * 60 * 1000, name });
-
   try {
+    await otpStore.set(email, { otp, expiresAt: Date.now() + 10 * 60 * 1000, name });
     await getTransporter().sendMail({
       from: `"Vivaha Wedding Platform" <${process.env.SMTP_USERNAME}>`,
       to: email,

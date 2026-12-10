@@ -272,3 +272,12 @@ CREATE INDEX IF NOT EXISTS idx_gifts_category ON gifts(category);
 CREATE INDEX IF NOT EXISTS idx_rentals_category ON rentals(category);
 CREATE INDEX IF NOT EXISTS idx_premarriage_category ON premarriage_packages(category);
 CREATE INDEX IF NOT EXISTS idx_orders_email ON orders(user_email);
+
+-- One-time sign-up codes. Kept in the database (not in memory) so they survive
+-- between requests when the API runs as serverless functions.
+CREATE TABLE IF NOT EXISTS otps (
+  email VARCHAR(300) PRIMARY KEY,
+  otp VARCHAR(10) NOT NULL,
+  name VARCHAR(200),
+  expires_at TIMESTAMP NOT NULL
+);
