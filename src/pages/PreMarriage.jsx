@@ -5,6 +5,7 @@ import {
 } from '../data/premarriage';
 import { Star, MapPin, ShoppingBag, Check, ChevronLeft, ChevronRight, Filter, X, Heart, Clock, Target } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 9;
 
@@ -49,7 +50,7 @@ export default function PreMarriage() {
         const json = await res.json();
         if (json.success) {
           const dataKey = Object.keys(json).find(k => Array.isArray(json[k]));
-          if (dataKey && json[dataKey].length) setItems(json[dataKey]);
+          if (dataKey && json[dataKey].length) setItems(mergeApi(json[dataKey], staticItems));
         }
       } catch (err) {
         console.error('Failed to fetch premarriage packages:', err);

@@ -5,6 +5,7 @@ import {
 } from '../data/rentals';
 import { Star, MapPin, ShoppingBag, Check, ChevronLeft, ChevronRight, Filter, X, Truck, Package, Sparkles, Calendar } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 9;
 
@@ -42,7 +43,7 @@ export default function Rentals() {
         const json = await res.json();
         if (json.success) {
           const dataKey = Object.keys(json).find(k => Array.isArray(json[k]));
-          if (dataKey && json[dataKey].length) setItems(json[dataKey]);
+          if (dataKey && json[dataKey].length) setItems(mergeApi(json[dataKey], staticRentals));
         }
       } catch (err) {
         console.error('Failed to fetch rentals:', err);

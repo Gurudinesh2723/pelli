@@ -8,6 +8,7 @@ import {
 import { Star, MapPin, Users, ChevronLeft, ChevronRight, Filter, X, Phone, Calendar, Heart, Check, ShoppingBag, Building2, Sparkles } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 9;
 
@@ -46,7 +47,7 @@ export default function Venues() {
         ]);
         const dataJson = await dataRes.json();
         const locJson = await locRes.json();
-        if (dataJson.success && dataJson.venues?.length) setVenues(dataJson.venues);
+        if (dataJson.success && dataJson.venues?.length) setVenues(mergeApi(dataJson.venues, staticVenues));
         if (locJson.success && locJson.locations?.length) setVenueLocations(locJson.locations);
       } catch (err) { console.error('Failed to fetch venues:', err); }
     };

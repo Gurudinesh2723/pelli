@@ -5,6 +5,7 @@ import {
 } from '../data/catering';
 import { Star, MapPin, ShoppingBag, Check, ChevronLeft, ChevronRight, Filter, X, Users, Utensils, Flame } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 9;
 
@@ -33,7 +34,7 @@ export default function Catering() {
       try {
         const res = await fetch('/api/caterers');
         const json = await res.json();
-        if (json.success) { const k = Object.keys(json).find(k => Array.isArray(json[k])); if (k && json[k].length) setItems(json[k]); }
+        if (json.success) { const k = Object.keys(json).find(k => Array.isArray(json[k])); if (k && json[k].length) setItems(mergeApi(json[k], staticItems)); }
       } catch { setError('browse'); }
     };
     fetchData();

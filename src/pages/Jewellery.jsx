@@ -11,6 +11,7 @@ import {
 import { Star, TrendingUp, TrendingDown, ShoppingBag, Heart, Calendar, ChevronLeft, ChevronRight, Filter, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { mergeApi } from '../data/mergeApi';
 
 // Generate past 60 days of gold price data
 function seededRand(seed) {
@@ -94,7 +95,7 @@ export default function Jewellery() {
         ]);
         const dataJson = await dataRes.json();
         const catJson = await catRes.json();
-        if (dataJson.success && dataJson.jewellery?.length) setJewelleryProducts(dataJson.jewellery);
+        if (dataJson.success && dataJson.jewellery?.length) setJewelleryProducts(mergeApi(dataJson.jewellery, staticJewellery));
         if (catJson.success) {
           if (catJson.categories?.length) setJewelleryCategories(catJson.categories);
           if (catJson.types?.length) setJewelleryTypes(catJson.types);

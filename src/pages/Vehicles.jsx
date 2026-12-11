@@ -5,6 +5,7 @@ import {
 } from '../data/vehicles';
 import { Star, MapPin, ShoppingBag, Check, ChevronLeft, ChevronRight, Filter, X, Car, Users, Clock } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 9;
 const LUXURY_BRANDS = ['Rolls Royce', 'BMW', 'Mercedes', 'Audi', 'Jaguar', 'Bentley', 'Porsche', 'Tesla', 'Lexus', 'Range Rover'];
@@ -39,7 +40,7 @@ export default function Vehicles() {
         const json = await res.json();
         if (json.success) {
           const dataKey = Object.keys(json).find(k => Array.isArray(json[k]));
-          if (dataKey && json[dataKey].length) setItems(json[dataKey]);
+          if (dataKey && json[dataKey].length) setItems(mergeApi(json[dataKey], staticItems));
         }
       } catch (err) {
         console.error('Failed to fetch vehicles:', err);

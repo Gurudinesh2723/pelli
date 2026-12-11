@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { makeupArtists as staticArtists, makeupSpecialties as staticSpecialties, makeupLocations as staticMakeupLocations } from '../data/makeupArtists';
 import { Star, MapPin, Clock, Calendar, Check, ShoppingBag, Phone, MessageCircle, BadgeCheck, TrendingUp, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 10;
 
@@ -32,7 +33,7 @@ export default function MakeupArtists() {
         ]);
         const dataJson = await dataRes.json();
         const filterJson = await filterRes.json();
-        if (dataJson.success && dataJson.makeupArtists?.length) setMakeupArtists(dataJson.makeupArtists);
+        if (dataJson.success && dataJson.makeupArtists?.length) setMakeupArtists(mergeApi(dataJson.makeupArtists, staticArtists));
         if (filterJson.success) {
           if (filterJson.specialties?.length) setMakeupSpecialties(filterJson.specialties);
           if (filterJson.locations?.length) setMakeupLocations(filterJson.locations);

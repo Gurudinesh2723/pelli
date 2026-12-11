@@ -5,6 +5,7 @@ import {
 } from '../data/gifts';
 import { Star, ShoppingBag, Check, ChevronLeft, ChevronRight, Filter, X, Package, Gift } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 9;
 const MAIN_CAT_COUNT = 5;
@@ -39,7 +40,7 @@ export default function Gifts() {
         const json = await res.json();
         if (json.success) {
           const dataKey = Object.keys(json).find(k => Array.isArray(json[k]));
-          if (dataKey && json[dataKey].length) setItems(json[dataKey]);
+          if (dataKey && json[dataKey].length) setItems(mergeApi(json[dataKey], staticItems));
         }
       } catch (err) {
         console.error('Failed to fetch gifts:', err);

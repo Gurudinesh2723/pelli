@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { menProducts, menCategories } from '../data/menProducts';
 import ProductCard from '../components/ui/ProductCard';
 import { Loader2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 16;
 
@@ -23,7 +24,7 @@ export default function MenSection() {
         ]);
         const dataJson = await dataRes.json();
         const catJson = await catRes.json();
-        if (dataJson.success && dataJson.products?.length) setProducts(dataJson.products);
+        if (dataJson.success && dataJson.products?.length) setProducts(mergeApi(dataJson.products, menProducts));
         if (catJson.success && catJson.categories?.length) setCategories(catJson.categories);
       } catch (err) {
         console.error('Failed to fetch men products:', err);

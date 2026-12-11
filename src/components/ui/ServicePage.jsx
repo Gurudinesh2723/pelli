@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Star, MapPin, Phone, ChevronRight, ChevronLeft, ShoppingBag, Check, Loader2 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { mergeApi } from '../../data/mergeApi';
 
 const ITEMS_PER_PAGE = 9;
 
@@ -35,7 +36,7 @@ export default function ServicePage({ title, subtitle, emoji, items: staticItems
         if (dataJson.success) {
           // The response key varies — find the array
           const dataKey = Object.keys(dataJson).find(k => Array.isArray(dataJson[k]));
-          setItems(dataKey ? dataJson[dataKey] : []);
+          setItems(dataKey ? mergeApi(dataJson[dataKey], staticItems || []) : (staticItems || []));
         }
         if (catJson.success && catJson.categories) {
           setCategories(catJson.categories);

@@ -5,6 +5,7 @@ import {
 } from '../data/decorators';
 import { Star, MapPin, ShoppingBag, Check, ChevronLeft, ChevronRight, Filter, X, Award, Briefcase, Image } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { mergeApi } from '../data/mergeApi';
 
 const ITEMS_PER_PAGE = 9;
 
@@ -31,7 +32,7 @@ export default function Decorators() {
       try {
         const res = await fetch('/api/decorators');
         const json = await res.json();
-        if (json.success) { const k = Object.keys(json).find(k => Array.isArray(json[k])); if (k && json[k].length) setItems(json[k]); }
+        if (json.success) { const k = Object.keys(json).find(k => Array.isArray(json[k])); if (k && json[k].length) setItems(mergeApi(json[k], staticItems)); }
       } catch { setError('browse'); }
     };
     fetchData();
